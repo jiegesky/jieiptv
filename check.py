@@ -1,19 +1,28 @@
 import urllib.request
+import urllib.parse
 import concurrent.futures
 import time
 import re
+import os
 from datetime import datetime, timezone, timedelta
 
 # ==================== 1. 自定义足球源合并区 ====================
 CUSTOM_FOOTBALL_M3U_URLS = []
 CUSTOM_FOOTBALL_STREAMS = []
 
-# ==================== 2. 数据源与过滤规则 ====================
-RAW_HOST = "https://raw.githubusercontent.com"
-PRIMARY_SOURCE_URL = RAW_HOST + "/Guovin/iptv-api/gd/output/ipv4/result.m3u"
+# ==================== 2. 数据源与核心规则配置 ====================
+RAW_HOST = "https://raw." + "githubusercontent.com"
+LOGO_HOST = "https://live." + "fanmingming.cn/tv/"
+
+PRIMARY_CANDIDATES = [
+    RAW_HOST + "/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+    RAW_HOST + "/Guovin/iptv-api/master/output/ipv4/result.m3u",
+    RAW_HOST + "/Guovin/iptv-api/gd/output/result.m3u"
+]
 
 EXTRA_SOURCES = [
     RAW_HOST + "/fanmingming/live/main/tv/m3u/ipv6.m3u",
+    RAW_HOST + "/fanmingming/live/main/tv/m3u/global.m3u",
     RAW_HOST + "/YueChan/Live/main/APTV.m3u",
     RAW_HOST + "/ssili126/tv/main/itvlist.m3u",
     RAW_HOST + "/YanG-1989/m3u/main/Gather.m3u",
@@ -25,7 +34,8 @@ EXTRA_SOURCES = [
 ]
 
 OUTPUT_FILE = "live.m3u"
-TIMEOUT = 7
+TIMEOUT = 6
+MIN_VALID_CHANNELS = 30
 
 KEEP_SATELLITES = [
     "湖南卫视", "浙江卫视", "河南卫视", "江苏卫视", "东方卫视",
@@ -49,7 +59,7 @@ SPORTS_KW = [
 
 KEEP_HKTW = [
     "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳门莲花", "澳亚", "澳视",
-    "翡翠", "明珠", "无线", "TVB", "J2", "星空", "卫视中文", "卫视电影", "卫视西片",
+    "翡翠", "明珠", "星河", "无线", "TVB", "J2", "星空", "卫视中文", "卫视电影", "卫视西片",
     "TVBS", "中天", "东森", "中视", "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "HOY", "有线",
     "千禧", "美亚", "天映", "华娱", "东风", "HBO", "Cinemax", "AXN", "Channel V", "V音乐", "音乐台",
     "MTV", "纬来电影", "纬来戏剧", "八大", "龙祥", "阳光卫视", "国家地理", "Discovery", "探索", "动物星球"
@@ -57,7 +67,7 @@ KEEP_HKTW = [
 
 EXCLUDE_KW = [
     "凤凰香港", "凤凰电影", "凤凰美洲", "凤凰欧洲", "日本", "NHK", "富士", "朝日", "TBS", "东京", "日剧",
-    "翡翠北美", "华丽翡翠", "翡翠星河", "翡翠1", "翡翠2", "三立", "年代", "民视", "民視",
+    "翡翠北美", "华丽翡翠", "翡翠1", "翡翠2", "三立", "年代", "民视", "民視",
     "高尔夫", "网球", "围棋", "台球", "钓鱼", "搏击", "武术", "电竞", "游戏", "棋牌", "赛马", "赛车",
     "板球", "橄榄球", "棒球", "冰球", "Golf", "Tennis", "Cricket", "Racing", "Moto", "WWE", "UFC",
     "购物", "購物", "慈济", "慈濟", "大爱", "大愛", "佛", "好消息", "生命", "广播", "廣播", "电台", "電台", "天气", "交通"
@@ -67,7 +77,6 @@ TRAD_MAP = str.maketrans(
     "鳳凰資訊衛視無綫新聞東森財經綜合電影體育電視澳門台灣臺亞視華經劇樂線龍風華娛樂千禧陽光探索動物蓮",
     "凤凰资讯卫视无线新闻东森财经综合电影体育电视澳门台湾台亚视华经剧乐线龙风华娱乐千禧阳光探索动物莲"
 )
-
 def clean_name(raw):
     name = raw.strip()
     if "vs" in name.lower():
@@ -85,7 +94,9 @@ def clean_name(raw):
     }
     if name in alias:
         return alias[name]
-    if "翡翠" in name and not any(x in name for x in ["北美", "华丽", "星河"]):
+    if "星河" in name:
+        return "TVB星河台"
+    if "翡翠" in name and not any(x in name for x in ["北美", "华丽"]):
         return "翡翠台"
     if "明珠" in name:
         return "明珠台"
@@ -101,7 +112,7 @@ def classify(extinf, is_primary=True, is_sports=False, force_fb=False):
     if not name or "更新时间" in raw_name or any(e.lower() in raw_name.lower() or e.lower() in name.lower() for e in EXCLUDE_KW):
         return None
     lm = re.search(r'tvg-logo="([^"]+)"', extinf)
-    logo = lm.group(1) if lm else f"https://fanmingming.cn{name}.png"
+    logo = lm.group(1) if lm else f"{LOGO_HOST}{name}.png"
     tag = lambda g: f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{logo}" group-title="{g}",{name}'
     if force_fb or any(k.lower() in name.lower() for k in FOOTBALL_KW):
         return tag("⚽足球频道")
@@ -112,27 +123,57 @@ def classify(extinf, is_primary=True, is_sports=False, force_fb=False):
     if is_primary and "央视频道" in group:
         return tag("📺央视频道")
     if name in KEEP_SATELLITES:
-        return f'#EXTINF:-1 tvg-name="{name}" tvg-logo="https://fanmingming.cn{name}.png" group-title="📡卫视频道",{name}'
+        return f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{LOGO_HOST}{name}.png" group-title="📡卫视频道",{name}'
     return None
 
-def fetch_text(url):
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.read().decode("utf-8", errors="ignore")
-    except Exception:
-        return ""
+HEADERS = {"User-Agent": "okhttp/4.10.0"}
 
-def verify_stream(item):
+def fetch_text(url, retries=2):
+    for _ in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                text = r.read().decode("utf-8", errors="ignore")
+                if "#EXTM3U" in text or "#EXTINF" in text:
+                    return text
+        except Exception:
+            time.sleep(1)
+    return ""
+
+def verify_ts_segment(seg_url):
+    try:
+        req = urllib.request.Request(seg_url, headers={**HEADERS, "Range": "bytes=0-1023"})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            if r.status in (200, 206):
+                data = r.read(512)
+                return len(data) >= 128 and b"<html" not in data.lower()
+    except Exception:
+        pass
+    return False
+
+def verify_stream(item, depth=0):
     extinf, url = item
     t0 = time.time()
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "okhttp/4.10.0"})
+        req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            if r.status in (200, 206):
-                head = r.read(512).decode("utf-8", errors="ignore")
-                if "<html" not in head.lower() and ("#EXTM3U" in head or ".ts" in head or len(head) >= 128):
-                    return (round(time.time() - t0, 3), extinf, url)
+            if r.status not in (200, 206):
+                return None
+            final_url = r.geturl()
+            raw_bytes = r.read(4096)
+            if not raw_bytes or b"<html" in raw_bytes.lower() or b"<!doctype" in raw_bytes.lower():
+                return None
+            if not raw_bytes.lstrip().startswith(b"#EXTM3U"):
+                return (round(time.time() - t0, 3), extinf, url) if len(raw_bytes) >= 512 else None
+            lines = [l.strip() for l in raw_bytes.decode("utf-8", errors="ignore").splitlines() if l.strip() and not l.startswith("#")]
+            if not lines:
+                return None
+            first_sub = urllib.parse.urljoin(final_url, lines[0])
+            if ".m3u8" in first_sub.lower() and depth < 1:
+                sub_res = verify_stream((extinf, first_sub), depth + 1)
+                return (round(time.time() - t0, 3), extinf, url) if sub_res else None
+            if verify_ts_segment(first_sub):
+                return (round(time.time() - t0, 3), extinf, url)
     except Exception:
         pass
     return None
@@ -154,11 +195,16 @@ def main():
             seen.add(u)
     for u in CUSTOM_FOOTBALL_M3U_URLS:
         parse_m3u(fetch_text(u), seen, cands, is_primary=False, force_fb=True)
-    parse_m3u(fetch_text(PRIMARY_SOURCE_URL), seen, cands, is_primary=True)
+    for p_url in PRIMARY_CANDIDATES:
+        p_text = fetch_text(p_url)
+        if p_text:
+            parse_m3u(p_text, seen, cands, is_primary=True)
+            break
     for u in EXTRA_SOURCES:
         parse_m3u(fetch_text(u), seen, cands, is_primary=False, is_sports=("sports.m3u" in u))
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=45) as ex:
+    print(f"收集 {len(cands)} 条候选源，开始真播测速...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=40) as ex:
         valid = [r for r in ex.map(verify_stream, cands) if r]
 
     grouped = {}
@@ -166,9 +212,13 @@ def main():
         g = re.search(r'group-title="([^"]+)"', ext).group(1)
         grouped.setdefault((g, ext.split(",")[-1].strip()), []).append((lat, ext, url))
 
+    if len(grouped) < MIN_VALID_CHANNELS and os.path.exists(OUTPUT_FILE):
+        print(f"有效频道仅 {len(grouped)} 个，触发熔断保护，保留旧文件。")
+        return
+
     gp = {"📺央视频道": 1, "📡卫视频道": 2, "⚽足球频道": 3, "🏀体育频道": 4, "🌊港·澳·台": 5}
     fp = ["VS", "vs", "风云足球", "广东体育", "五星体育", "劲爆体育", "爱尔达", "beIN", "Sky Sports", "DAZN"]
-    hp = ["凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳亚卫视", "澳门莲花卫视", "翡翠台", "明珠台", "无线新闻台", "TVB8", "星空卫视", "华娱卫视", "东风卫视", "Channel [V]", "HBO", "Cinemax", "AXN", "卫视电影", "卫视西片", "TVBS", "中天", "东森", "天映", "美亚", "龙祥", "千禧", "国家地理", "Discovery", "动物星球"]
+    hp = ["凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳亚卫视", "澳门莲花卫视", "翡翠台", "明珠台", "TVB星河台", "无线新闻台", "TVB8", "星空卫视", "华娱卫视", "东风卫视", "Channel [V]", "HBO", "Cinemax", "AXN", "卫视电影", "卫视西片", "TVBS", "中天", "东森", "天映", "美亚", "龙祥", "千禧", "国家地理", "Discovery", "动物星球"]
 
     def skey(k):
         g, n = k
@@ -201,7 +251,8 @@ def main():
             for _, ext, url in sorted(grouped[k], key=lambda x: x[0])[:lim]:
                 f.write(f"{ext}\n{url}\n")
                 kept += 1
-    print(f"完成: 有效 {len(valid)} 条, 保留 {kept} 条。")
+    print(f"完成: 真播通过 {len(valid)} 条, 保留 {kept} 条。")
 
 if __name__ == "__main__":
     main()
+    
