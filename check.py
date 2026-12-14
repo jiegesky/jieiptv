@@ -11,8 +11,8 @@ CUSTOM_FOOTBALL_M3U_URLS = []
 CUSTOM_FOOTBALL_STREAMS = []
 
 # ==================== 2. 数据源与核心规则配置 ====================
-RAW_HOST = "https://raw." + "githubusercontent.com"
-LOGO_HOST = "https://live." + "fanmingming.cn/tv/"
+RAW_HOST = "https://raw.githubusercontent.com"
+LOGO_HOST = "https://live.fanmingming.cn/tv/"
 
 PRIMARY_CANDIDATES = [
     RAW_HOST + "/Guovin/iptv-api/gd/output/ipv4/result.m3u",
