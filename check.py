@@ -192,16 +192,16 @@ def parse_m3u(body, seen, candidates, **kwargs):
                 seen.add(url)
 
 def parse_hls_target(body, base_url):
-    """Return (kind, absolute_url) for the lightest master variant or latest media segment."""
+    """Return the lightest master variant or latest media segment."""
     lines = [line.strip() for line in body.splitlines() if line.strip()]
-    if not lines or lines[0].lstrip("\\ufeff") != "#EXTM3U":
+    if not lines or lines[0].lstrip("\ufeff") != "#EXTM3U":
         return None
     variants = []
     for index, line in enumerate(lines[:-1]):
         if line.startswith("#EXT-X-STREAM-INF:"):
             next_uri = next((item for item in lines[index + 1:] if not item.startswith("#")), None)
             if next_uri:
-                bandwidth = re.search(r"(?:AVERAGE-BANDWIDTH|BANDWIDTH)=(\\d+)", line)
+                bandwidth = re.search(r"(?:AVERAGE-BANDWIDTH|BANDWIDTH)=(\d+)", line)
                 variants.append((int(bandwidth.group(1)) if bandwidth else 10**12,
                                  urllib.parse.urljoin(base_url, next_uri)))
     if variants:
@@ -215,7 +215,7 @@ def parse_hls_target(body, base_url):
 def is_media_payload(data, url, content_type=""):
     """Reject HTML/error pages and obviously invalid MPEG-TS responses."""
     sample = data[:512].lstrip().lower()
-    if not data or sample.startswith((b"<html", b"<!doctype", b"<?xml", b"{\\"error", b"[{")):
+    if not data or sample.startswith((b"<html", b"<!doctype", b"<?xml", b'{"error', b"[{")):
         return False
     if any(token in sample for token in (b"access denied", b"404 not found", b"502 bad gateway",
                                           b"503 service unavailable", b"forbidden")):
@@ -224,7 +224,6 @@ def is_media_payload(data, url, content_type=""):
     if path.endswith(".ts") or "video/mp2t" in (content_type or "").lower():
         if len(data) < 564:
             return False
-        # Allow a small leading offset, but require three MPEG-TS sync bytes.
         return any(data[offset] == data[offset + 188] == data[offset + 376] == 0x47
                    for offset in range(min(188, len(data) - 376)))
     if path.endswith((".m4s", ".mp4")):
@@ -241,7 +240,7 @@ def read_first_hls_segment(url, depth=0):
         content_type = response.headers.get("Content-Type", "")
         if response.status not in (200, 206) or not data:
             return False
-        if data.lstrip().startswith((b"#EXTM3U", b"\\xef\\xbb\\xbf#EXTM3U")):
+        if data.lstrip().startswith(b"#EXTM3U") or data.startswith(b"\xef\xbb\xbf#EXTM3U"):
             body = data.decode("utf-8", errors="ignore")
             target = parse_hls_target(body, response.geturl())
             if not target:
