@@ -44,8 +44,8 @@ CHECK_WORKERS = 24
 MAX_BACKUPS = 2
 
 KEEP_SATELLITES = [
-    "湖南卫视", "浙江卫视", "河南卫视", "江苏卫视", "东方卫视",
-    "北京卫视", "广东卫视", "深圳卫视", "山东卫视", "安徽卫视",
+    "北京卫视", "湖南卫视", "浙江卫视", "江苏卫视", "河南卫视",
+    "东方卫视", "广东卫视", "深圳卫视", "山东卫视", "安徽卫视",
     "湖北卫视", "四川卫视", "天津卫视", "河北卫视", "山西卫视",
     "内蒙古卫视", "辽宁卫视", "吉林卫视", "黑龙江卫视", "东南卫视",
     "江西卫视", "广西卫视", "海南卫视", "重庆卫视", "贵州卫视",
@@ -151,7 +151,7 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     if is_sports or "体育" in source_group or any(k.lower() in name.lower() for k in SPORTS_KW):
         return tag("🏅体育频道")
     if any(k.lower() in name.lower() for k in KEEP_HKTW):
-        return tag("🌏港澳台频道")
+        return tag("🌏港澳频道")
     if "央视频道" in source_group or re.match(r"CCTV[- ]?\d", name, re.I):
         return tag("📺央视频道")
     if name in KEEP_SATELLITES:
@@ -343,7 +343,7 @@ def main():
             output_groups.setdefault(("🏅体育频道", core_name), []).extend(sports_entries)
 
     group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳台频道": 3,
+        "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳频道": 3,
         "🏅体育频道": 4, "🏀篮球直播": 5, "⚽足球频道": 6
     }
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
@@ -367,7 +367,7 @@ def main():
             sub = next((i for i, word in enumerate(sports_order) if word in name), 999)
         elif group == "⚽足球频道":
             sub = next((i for i, word in enumerate(football_order) if word in name), 99)
-        elif group == "🌏港澳台频道":
+        elif group == "🌏港澳频道":
             sub = next((i for i, word in enumerate(hk_order) if word in name), 99)
         else:
             sub = 0
@@ -376,13 +376,7 @@ def main():
     sorted_keys = sorted(output_groups, key=sort_key)
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     epg = RAW + "/Guovin/iptv-api/refs/heads/master/output/epg/epg.gz"
-    lines = [f'#EXTM3U x-tvg-url="{epg}"', f'#EXTINF:-1 group-title="🕘更新时间",北京时间 {now}']
-    # A valid stream is used for the update marker so players do not see a dead URL.
-    marker = next((entries[0][2] for key in sorted_keys for entries in [output_groups[key]] if entries), None)
-    if marker:
-        lines.append(marker)
-    else:
-        lines.pop()
+    lines = [f'#EXTM3U x-tvg-url="{epg}"']
     kept = 0
     for key in sorted_keys:
         group, name = key
