@@ -55,6 +55,41 @@ class PlaylistRulesTest(unittest.TestCase):
             '#EXTINF:-1 group-title="港台",日本NHK'
         ))
 
+    def test_hls_master_selects_lowest_bandwidth_variant(self):
+        body = """#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=2500000
+high/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=650000
+low/index.m3u8
+"""
+        self.assertEqual(
+            check.parse_hls_target(body, "https://example.com/root.m3u8"),
+            ("playlist", "https://example.com/low/index.m3u8")
+        )
+
+    def test_hls_media_playlist_selects_latest_segment(self):
+        body = """#EXTM3U
+#EXTINF:6,
+old.ts
+#EXTINF:6,
+new.ts
+"""
+        self.assertEqual(
+            check.parse_hls_target(body, "https://example.com/live/index.m3u8"),
+            ("segment", "https://example.com/live/new.ts")
+        )
+
+    def test_rejects_html_as_stream_payload(self):
+        self.assertFalse(check.is_media_payload(
+            b"<html><body>404 not found</body></html>", "https://example.com/live.ts"
+        ))
+
+    def test_accepts_valid_mpeg_ts_payload(self):
+        data = bytearray(564)
+        for offset in (0, 188, 376):
+            data[offset] = 0x47
+        self.assertTrue(check.is_media_payload(bytes(data), "https://example.com/live.ts"))
+
 
 if __name__ == "__main__":
     unittest.main()
