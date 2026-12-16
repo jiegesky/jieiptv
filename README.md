@@ -2,7 +2,7 @@
 
 面向电视、电视盒子和国内网络环境维护的 IPv4 优先公开直播源列表。
 
-## 播放列表
+## 网页播放器\n\nGitHub Pages 启用后可直接访问仓库主页。播放器读取同目录的 `JIEGEX-IPTV.m3u`，支持频道分类、搜索、电视遥控器键盘操作、全屏及同频道备用线路切换。网页不展示直播源地址。\n\n## 播放列表
 
 - 主列表：`https://raw.githubusercontent.com/jiegex/jieiptv/main/JIEGEX-IPTV.m3u`
 - 兼容旧地址：`https://raw.githubusercontent.com/jiegex/jieiptv/main/live.m3u`
