@@ -17,10 +17,24 @@ class PlaylistRulesTest(unittest.TestCase):
             '#EXTINF:-1 group-title="体育",英超赛事'
         ))
 
-    def test_general_sports_has_separate_group(self):
-        self.assertIn('group-title="🏅体育频道"', check.classify(
+    def test_cctv5_and_cctv5_plus_are_in_cctv_group(self):
+        self.assertIn('group-title="📺央视频道"', check.classify(
             '#EXTINF:-1 group-title="体育",CCTV5'
         ))
+        self.assertIn('group-title="📺央视频道"', check.classify(
+            '#EXTINF:-1 group-title="体育",CCTV-5+'
+        ))
+
+    def test_guangdong_sports_is_not_football(self):
+        self.assertIn('group-title="🏅体育频道"', check.classify(
+            '#EXTINF:-1 group-title="足球",广东体育'
+        ))
+
+    def test_cgtn_foreign_language_channels_are_excluded(self):
+        for name in ("CGTN阿语", "CGTN法语", "CGTN西语", "CGTN英语"):
+            self.assertIsNone(check.classify(
+                f'#EXTINF:-1 group-title="央视频道",{name}'
+            ))
 
     def test_basketball_has_own_group(self):
         self.assertIn('group-title="🏀篮球直播"', check.classify(
