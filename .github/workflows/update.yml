@@ -1,28 +1,39 @@
-name: Auto Update IPTV
+name: Auto Update JIEGEX-IPTV
 
 on:
   schedule:
-    # 对应北京时间每天 08:30、14:30、20:30 自动拉取并更新最新播放源（UTC时间为 00:30、06:30、12:30）
+    # 北京时间每天 08:30、14:30、20:30
     - cron: '30 0,6,12 * * *'
-  workflow_dispatch: # 支持随时在网页上手动点击“Run workflow”立即更新
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: iptv-playlist-update
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: 检出仓库代码
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 拉取最新源并测速优选
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build and verify playlists
         run: python3 check.py
 
-      - name: 自动提交并推送最新 live.m3u
+      - name: Commit updated playlists
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add live.m3u
-          git commit -m "自动更新最新可用播放源" || exit 0
+          git add JIEGEX-IPTV.m3u
+          git diff --cached --quiet && exit 0
+          git commit -m "自动更新 JIEGEX-IPTV 播放列表"
           git push
