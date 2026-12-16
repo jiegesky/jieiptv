@@ -356,10 +356,11 @@ def main():
         if group == "📡卫视频道":
             sub = satellite_order.get(name, 999)
         elif group == "📺央视频道":
-            match = re.search(r"CCTV[- ]?(\d+)(\+?)", name, re.I)
+            match = re.fullmatch(r"CCTV[- ]?(\d+)(\+?)", name, re.I)
             if match:
                 number = int(match.group(1))
-                sub = number * 10 + (5 if match.group(2) else 0)
+                is_core = 1 <= number <= 17 and (not match.group(2) or number == 5)
+                sub = number * 10 + (5 if match.group(2) else 0) if is_core else 999
             else:
                 sub = 999
         elif group == "🏅体育频道":
