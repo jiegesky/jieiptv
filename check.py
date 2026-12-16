@@ -96,9 +96,9 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chr
 
 def clean_name(raw):
     name = raw.strip().translate(TRAD_MAP)
-    name = re.sub(r"CCTV-?5\\+", "CCTV-5+", name, flags=re.I)
-    name = re.sub(r"CCTV-?5(?!\\+)", "CCTV-5", name, flags=re.I)
-    name = re.sub(r"\\[.*?\\]|\\(.*?\\)|高清|HD|FHD|4K|超清|标清|备用|粤语|国语|\\d+M|\\d+P", "", name, flags=re.I).strip()
+    name = re.sub(r"CCTV-?5\+", "CCTV-5+", name, flags=re.I)
+    name = re.sub(r"CCTV-?5(?!\+)", "CCTV-5", name, flags=re.I)
+    name = re.sub(r"\[.*?\]|\(.*?\)|高清|HD|FHD|4K|超清|标清|备用|粤语|国语|\d+M|\d+P", "", name, flags=re.I).strip()
     aliases = {
         "上海东方卫视": "东方卫视", "上海卫视": "东方卫视",
         "福建东南卫视": "东南卫视", "福建卫视": "东南卫视",
@@ -146,7 +146,7 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
         return tag("🏀体育频道")
     if any(k.lower() in name.lower() for k in KEEP_HKTW):
         return tag("🌏港澳台频道")
-    if "央视频道" in source_group or re.match(r"CCTV[- ]?\\d", name, re.I):
+    if "央视频道" in source_group or re.match(r"CCTV[- ]?\d", name, re.I):
         return tag("📺央视频道")
     if name in KEEP_SATELLITES:
         return tag("📡卫视频道")
@@ -299,7 +299,7 @@ def main():
         if group == "📡卫视频道":
             sub = satellite_order.get(name, 999)
         elif group == "📺央视频道":
-            match = re.search(r"CCTV[- ]?(\\d+)", name, re.I)
+            match = re.search(r"CCTV[- ]?(\d+)", name, re.I)
             sub = int(match.group(1)) if match else 99
         elif group == "⚽足球频道":
             sub = next((i for i, word in enumerate(football_order) if word in name), 99)
