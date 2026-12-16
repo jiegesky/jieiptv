@@ -64,14 +64,34 @@ SPORTS_KW = [
     "天津体育", "纬来体育", "博斯", "ESPN", "FOX Sports", "咪咕"
 ]
 KEEP_HKTW = [
-    "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳门莲花",
-    "澳亚", "澳视", "翡翠", "明珠", "星河", "无线", "TVB", "J2", "星空",
+    "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "香港国际", "香港资讯",
+    "澳门卫视", "澳门莲花", "澳亚", "澳视", "翡翠", "明珠", "星河",
+    "无线", "TVB", "J2", "星空", "星空华文", "星空卫视", "阳光",
     "卫视中文", "卫视电影", "卫视西片", "TVBS", "中天", "东森", "中视",
-    "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "HOY", "有线",
-    "千禧", "美亚", "天映", "华娱", "东风", "HBO", "Cinemax", "AXN",
-    "Channel V", "V音乐", "音乐台", "MTV", "纬来电影", "纬来戏剧", "八大",
-    "龙祥", "阳光卫视", "国家地理", "Discovery", "探索", "动物星球"
+    "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "ViuTVsix",
+    "HOY", "有线", "香港开电视", "港台电视", "千禧", "美亚", "天映",
+    "华娱", "东风", "HBO", "Cinemax", "AXN", "Channel V", "V音乐",
+    "音乐台", "MTV", "纬来电影", "纬来戏剧", "八大", "龙祥",
+    "阳光卫视", "阳光文化", "国家地理", "Discovery", "探索", "动物星球"
 ]
+
+# Henan provincial broadcaster channels are grouped with satellite channels,
+# not in a separate local-station category. Only channels actually found in
+# public source playlists and passing stream checks are emitted.
+HENAN_CHANNELS = [
+    "河南卫视", "河南都市", "河南民生", "河南法治", "河南法制",
+    "河南电视剧", "河南新闻", "河南公共", "河南乡村", "河南梨园",
+    "河南武术世界", "河南文物宝库", "河南国际", "河南晴彩中原",
+    "河南少儿体育", "河南新农村", "河南欢腾购物", "河南航空港"
+]
+
+GROUP_ORDER = {
+    "📺央视频道": 1,
+    "📡卫视频道": 2,
+    "🌏港澳台频道": 3,
+    "🏀体育频道": 4,
+    "⚽足球频道": 5,
+}
 EXCLUDE_KW = [
     "凤凰香港", "凤凰电影", "凤凰美洲", "凤凰欧洲", "日本", "NHK", "富士",
     "朝日", "TBS", "东京", "日剧", "翡翠北美", "华丽翡翠", "翡翠1", "翡翠2",
@@ -150,9 +170,12 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     if name in KEEP_SATELLITES:
         return tag("📡卫视频道")
 
-    province = next((p for p in PROVINCES if p in name), None)
-    if province and not any(x in name for x in ("卫视", "卫星", "国际")):
-        return tag("🏙️地方频道")
+    # Keep all Henan TV channels together under the satellite category.
+    # Some upstream lists label them as a dedicated "河南频道" group.
+    if any(k in name for k in HENAN_CHANNELS) or "河南频道" in source_group:
+        return tag("📡卫视频道")
+
+    # Other provincial/local stations are intentionally omitted.
     return None
 
 def fetch_text(url, retries=2):
@@ -285,10 +308,7 @@ def main():
     for province, (_, _, name, entries) in local.items():
         output_groups[("🏙️地方频道", name)] = entries
 
-    group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "⚽足球频道": 3,
-        "🏀体育频道": 4, "🌏港澳台频道": 5, "🏙️地方频道": 6
-    }
+    group_order = GROUP_ORDER
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
     football_order = ["英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠", "中超", "世界杯", "欧洲杯"]
     hk_order = ["凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳亚卫视", "澳门莲花卫视", "翡翠台", "明珠台", "TVB星河台"]
