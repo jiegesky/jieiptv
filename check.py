@@ -191,33 +191,73 @@ def parse_m3u(body, seen, candidates, **kwargs):
                 candidates.append((formatted, url))
                 seen.add(url)
 
-def read_first_hls_segment(url):
-    req = urllib.request.Request(url, headers={**HEADERS, "Range": "bytes=0-1023"})
-    with urllib.request.urlopen(req, timeout=STREAM_TIMEOUT) as response:
-        data = response.read(1024)
-        if response.status not in (200, 206) or not data or b"<html" in data.lower():
+def parse_hls_target(body, base_url):
+    """Return (kind, absolute_url) for the lightest master variant or latest media segment."""
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if not lines or lines[0].lstrip("\\ufeff") != "#EXTM3U":
+        return None
+    variants = []
+    for index, line in enumerate(lines[:-1]):
+        if line.startswith("#EXT-X-STREAM-INF:"):
+            next_uri = next((item for item in lines[index + 1:] if not item.startswith("#")), None)
+            if next_uri:
+                bandwidth = re.search(r"(?:AVERAGE-BANDWIDTH|BANDWIDTH)=(\\d+)", line)
+                variants.append((int(bandwidth.group(1)) if bandwidth else 10**12,
+                                 urllib.parse.urljoin(base_url, next_uri)))
+    if variants:
+        return "playlist", min(variants, key=lambda item: item[0])[1]
+    segments = [line for line in lines if not line.startswith("#")]
+    if segments:
+        return "segment", urllib.parse.urljoin(base_url, segments[-1])
+    return None
+
+
+def is_media_payload(data, url, content_type=""):
+    """Reject HTML/error pages and obviously invalid MPEG-TS responses."""
+    sample = data[:512].lstrip().lower()
+    if not data or sample.startswith((b"<html", b"<!doctype", b"<?xml", b"{\\"error", b"[{")):
+        return False
+    if any(token in sample for token in (b"access denied", b"404 not found", b"502 bad gateway",
+                                          b"503 service unavailable", b"forbidden")):
+        return False
+    path = urllib.parse.urlparse(url).path.lower()
+    if path.endswith(".ts") or "video/mp2t" in (content_type or "").lower():
+        if len(data) < 564:
             return False
-        if data.lstrip().startswith(b"#EXTM3U"):
-            text = data.decode("utf-8", errors="ignore")
-            lines = [x.strip() for x in text.splitlines() if x.strip() and not x.startswith("#")]
-            if not lines:
+        # Allow a small leading offset, but require three MPEG-TS sync bytes.
+        return any(data[offset] == data[offset + 188] == data[offset + 376] == 0x47
+                   for offset in range(min(188, len(data) - 376)))
+    if path.endswith((".m4s", ".mp4")):
+        return any(box in data[:512] for box in (b"moof", b"styp", b"ftyp"))
+    return len(data) >= 512
+
+
+def read_first_hls_segment(url, depth=0):
+    if depth > 2:
+        return False
+    req = urllib.request.Request(url, headers={**HEADERS, "Range": "bytes=0-65535"})
+    with urllib.request.urlopen(req, timeout=STREAM_TIMEOUT) as response:
+        data = response.read(65536)
+        content_type = response.headers.get("Content-Type", "")
+        if response.status not in (200, 206) or not data:
+            return False
+        if data.lstrip().startswith((b"#EXTM3U", b"\\xef\\xbb\\xbf#EXTM3U")):
+            body = data.decode("utf-8", errors="ignore")
+            target = parse_hls_target(body, response.geturl())
+            if not target:
                 return False
-            segment = urllib.parse.urljoin(response.geturl(), lines[0])
-            # If this is a master playlist, follow one media playlist level.
-            if ".m3u8" in segment.lower():
-                req2 = urllib.request.Request(segment, headers=HEADERS)
-                with urllib.request.urlopen(req2, timeout=STREAM_TIMEOUT) as r2:
-                    playlist = r2.read(8192).decode("utf-8", errors="ignore")
-                    parts = [x.strip() for x in playlist.splitlines() if x.strip() and not x.startswith("#")]
-                    if not parts:
-                        return False
-                    segment = urllib.parse.urljoin(r2.geturl(), parts[0])
-            req3 = urllib.request.Request(segment, headers={**HEADERS, "Range": "bytes=0-1023"})
-            with urllib.request.urlopen(req3, timeout=STREAM_TIMEOUT) as r3:
-                chunk = r3.read(512)
-                return r3.status in (200, 206) and len(chunk) >= 128 and b"<html" not in chunk.lower()
-        # Direct TS/FLV/other stream: require a meaningful response body.
-        return len(data) >= 512
+            kind, target_url = target
+            if kind == "playlist":
+                return read_first_hls_segment(target_url, depth + 1)
+            segment_req = urllib.request.Request(
+                target_url, headers={**HEADERS, "Range": "bytes=0-4095"}
+            )
+            with urllib.request.urlopen(segment_req, timeout=STREAM_TIMEOUT) as segment_response:
+                chunk = segment_response.read(4096)
+                return (segment_response.status in (200, 206) and
+                        is_media_payload(chunk, segment_response.geturl(),
+                                         segment_response.headers.get("Content-Type", "")))
+        return is_media_payload(data, response.geturl(), content_type)
 
 def verify_stream(item):
     extinf, url = item
