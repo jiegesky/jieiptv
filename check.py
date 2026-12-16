@@ -80,12 +80,12 @@ KEEP_HKTW = [
 # Henan provincial broadcaster channels are grouped with satellite channels,
 # not in a separate local-station category. Only channels actually found in
 # public source playlists and passing stream checks are emitted.
+# Only the three Henan channels explicitly requested by the repository owner.
+# Match common naming variants, but do not admit other channels merely because
+# an upstream playlist labels them as part of a Henan group.
 HENAN_CHANNELS = [
-    "河南卫视", "河南都市", "河南民生", "河南法治", "河南法制",
-    "河南电视剧", "河南新闻", "河南公共", "河南乡村", "河南梨园",
-    "河南武术世界", "河南文物宝库", "河南国际", "河南晴彩中原",
-    "河南少儿体育", "河南新农村", "河南欢腾购物", "河南航空港",
-    "移动戏曲", "欢腾购物", "武术世界", "文物宝库"
+    "河南卫视", "河南都市", "河南都市频道", "都市频道",
+    "河南梨园", "河南梨园频道", "梨园频道"
 ]
 
 GROUP_ORDER = {
@@ -155,10 +155,7 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
         return None
     gm = re.search(r'group-title="([^"]+)"', extinf)
     source_group = gm.group(1) if gm else ""
-    is_henan = (
-        any(k in name for k in HENAN_CHANNELS)
-        or "河南频道" in source_group
-    )
+    is_henan = any(k in name for k in HENAN_CHANNELS)
     excluded = any(
         k.lower() in (raw_name + " " + name).lower() for k in EXCLUDE_KW
     )
@@ -184,9 +181,8 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     if name in KEEP_SATELLITES:
         return tag("📡卫视频道")
 
-    # Keep all Henan TV channels together under the satellite category.
-    # Some upstream lists label them as a dedicated "河南频道" group.
-    if any(k in name for k in HENAN_CHANNELS) or "河南频道" in source_group:
+    # Keep only Henan Satellite, City, and Liyuan channels.
+    if is_henan:
         return tag("📡卫视频道")
 
     # Other provincial/local stations are intentionally omitted.
