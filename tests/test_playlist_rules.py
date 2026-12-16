@@ -43,7 +43,7 @@ class PlaylistRulesTest(unittest.TestCase):
     def test_simple_henan_source_format_is_parsed(self):
         seen, candidates = set(), []
         check.parse_m3u(
-            "河南频道,#genre#\\n河南公共,http://example.test/live.m3u8",
+            "河南频道,#genre#\n河南公共,http://example.test/live.m3u8",
             seen, candidates
         )
         self.assertEqual(len(candidates), 1)
