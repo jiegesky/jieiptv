@@ -36,7 +36,6 @@ CUSTOM_FOOTBALL_M3U_URLS = []
 CUSTOM_FOOTBALL_STREAMS = []
 
 OUTPUT = "JIEGEX-IPTV.m3u"
-LEGACY_OUTPUT = "live.m3u"
 SOURCE_TIMEOUT = 12
 STREAM_TIMEOUT = 8
 MIN_VALID_CHANNELS = 30
@@ -332,8 +331,7 @@ def main():
 
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as file:
         file.write("\n".join(lines) + "\n")
-    shutil.copyfile(OUTPUT, LEGACY_OUTPUT)
-    print(f"完成：频道 {len(output_groups)} 个，播放地址 {kept} 条；输出 {OUTPUT}（兼容保留 {LEGACY_OUTPUT}）。")
+    print(f"完成：频道 {len(output_groups)} 个，播放地址 {kept} 条；输出 {OUTPUT}。")
 
 if __name__ == "__main__":
     main()
