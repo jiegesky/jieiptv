@@ -153,10 +153,21 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     name = clean_name(raw_name)
     if not name or "更新时间" in raw_name:
         return None
-    if any(k.lower() in (raw_name + " " + name).lower() for k in EXCLUDE_KW):
-        return None
     gm = re.search(r'group-title="([^"]+)"', extinf)
     source_group = gm.group(1) if gm else ""
+    is_henan = (
+        any(k in name for k in HENAN_CHANNELS)
+        or "河南频道" in source_group
+    )
+    excluded = any(
+        k.lower() in (raw_name + " " + name).lower() for k in EXCLUDE_KW
+    )
+    # These are legitimate Henan broadcaster channels, not generic shopping
+    # or martial-arts filler channels.
+    if excluded and not (
+        is_henan and any(k in name for k in ("武术世界", "欢腾购物"))
+    ):
+        return None
     lm = re.search(r'tvg-logo="([^"]+)"', extinf)
     logo = lm.group(1) if lm else f"{LOGO}{urllib.parse.quote(name)}.png"
     def tag(group):
