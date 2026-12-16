@@ -28,7 +28,7 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_only_requested_henan_local_channels_are_kept(self):
-        self.assertIn('group-title="🏙️地方频道"', check.classify(
+        self.assertIn('group-title="📡卫视频道"', check.classify(
             '#EXTINF:-1 group-title="地方",河南梨园频道'
         ))
         self.assertIsNone(check.classify(
@@ -46,7 +46,7 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_local_station_is_classified(self):
-        self.assertIn('group-title="🏙️地方频道"', check.classify(
+        self.assertIn('group-title="📡卫视频道"', check.classify(
             '#EXTINF:-1 group-title="地方",河南都市频道'
         ))
 
