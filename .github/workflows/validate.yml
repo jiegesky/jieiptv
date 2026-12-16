@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - main
+      - 'optimize/**'
     paths:
       - 'check.py'
       - 'tests/**'
