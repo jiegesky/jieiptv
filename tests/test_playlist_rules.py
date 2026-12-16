@@ -27,10 +27,31 @@ class PlaylistRulesTest(unittest.TestCase):
             '#EXTINF:-1 group-title="港台",翡翠台'
         ))
 
-    def test_local_station_is_classified(self):
-        self.assertIn('group-title="🏙️地方频道"', check.classify(
-            '#EXTINF:-1 group-title="地方",河南都市频道'
+    def test_henan_channels_join_satellite_group(self):
+        for name in ("河南都市", "河南民生", "河南新闻", "河南梨园"):
+            with self.subTest(name=name):
+                result = check.classify(
+                    f'#EXTINF:-1 group-title="河南频道",{name}'
+                )
+                self.assertIn('group-title="📡卫视频道"', result)
+
+    def test_non_henan_local_station_is_removed(self):
+        self.assertIsNone(check.classify(
+            '#EXTINF:-1 group-title="地方",郑州新闻综合'
         ))
+
+    def test_channel_group_order(self):
+        self.assertEqual(
+            list(check.GROUP_ORDER),
+            ["📺央视频道", "📡卫视频道", "🌏港澳台频道", "🏀体育频道", "⚽足球频道"]
+        )
+
+    def test_new_hk_channels_are_classified(self):
+        for name in ("星空卫视", "阳光卫视", "ViuTV", "HBO中文"):
+            with self.subTest(name=name):
+                self.assertIn('group-title="🌏港澳台频道"', check.classify(
+                    f'#EXTINF:-1 group-title="港台",{name}'
+                ))
 
     def test_excluded_channel_is_filtered(self):
         self.assertIsNone(check.classify(
