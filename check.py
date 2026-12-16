@@ -289,8 +289,8 @@ def main():
         output_groups[("🏙️地方频道", name)] = entries
 
     group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "🏅体育频道": 3,
-        "🏀篮球直播": 4, "⚽足球频道": 5, "🌏港澳台频道": 6,
+        "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳台频道": 3,
+        "🏅体育频道": 4, "🏀篮球直播": 5, "⚽足球频道": 6,
         "🏙️地方频道": 7
     }
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
