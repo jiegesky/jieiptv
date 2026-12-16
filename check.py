@@ -24,6 +24,8 @@ EXTRA = [
     RAW + "/fanmingming/live/main/tv/m3u/global.m3u",
     RAW + "/YueChan/Live/main/APTV.m3u",
     RAW + "/ssili126/tv/main/itvlist.m3u",
+    # Focused Henan channel list; individual URLs still pass the same HLS checks.
+    RAW + "/chaxy123/hntv/main/hn.txt",
     RAW + "/YanG-1989/m3u/main/Gather.m3u",
     RAW + "/suxuang/myIPTV/main/ipv4.m3u",
     "https://iptv-org.github.io/iptv/categories/sports.m3u",
@@ -64,14 +66,35 @@ SPORTS_KW = [
     "天津体育", "纬来体育", "博斯", "ESPN", "FOX Sports", "咪咕"
 ]
 KEEP_HKTW = [
-    "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳门莲花",
-    "澳亚", "澳视", "翡翠", "明珠", "星河", "无线", "TVB", "J2", "星空",
+    "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "香港国际", "香港资讯",
+    "澳门卫视", "澳门莲花", "澳亚", "澳视", "翡翠", "明珠", "星河",
+    "无线", "TVB", "J2", "星空", "星空华文", "星空卫视", "阳光",
     "卫视中文", "卫视电影", "卫视西片", "TVBS", "中天", "东森", "中视",
-    "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "HOY", "有线",
-    "千禧", "美亚", "天映", "华娱", "东风", "HBO", "Cinemax", "AXN",
-    "Channel V", "V音乐", "音乐台", "MTV", "纬来电影", "纬来戏剧", "八大",
-    "龙祥", "阳光卫视", "国家地理", "Discovery", "探索", "动物星球"
+    "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "ViuTVsix",
+    "HOY", "有线", "香港开电视", "港台电视", "千禧", "美亚", "天映",
+    "华娱", "东风", "HBO", "Cinemax", "AXN", "Channel V", "V音乐",
+    "音乐台", "MTV", "纬来电影", "纬来戏剧", "八大", "龙祥",
+    "阳光卫视", "阳光文化", "国家地理", "Discovery", "探索", "动物星球"
 ]
+
+# Henan provincial broadcaster channels are grouped with satellite channels,
+# not in a separate local-station category. Only channels actually found in
+# public source playlists and passing stream checks are emitted.
+# Only the three Henan channels explicitly requested by the repository owner.
+# Match common naming variants, but do not admit other channels merely because
+# an upstream playlist labels them as part of a Henan group.
+HENAN_CHANNELS = [
+    "河南卫视", "河南都市", "河南都市频道", "都市频道",
+    "河南梨园", "河南梨园频道", "梨园频道"
+]
+
+GROUP_ORDER = {
+    "📺央视频道": 1,
+    "📡卫视频道": 2,
+    "🌏港澳台频道": 3,
+    "🏀体育频道": 4,
+    "⚽足球频道": 5,
+}
 EXCLUDE_KW = [
     "凤凰香港", "凤凰电影", "凤凰美洲", "凤凰欧洲", "日本", "NHK", "富士",
     "朝日", "TBS", "东京", "日剧", "翡翠北美", "华丽翡翠", "翡翠1", "翡翠2",
@@ -130,10 +153,18 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     name = clean_name(raw_name)
     if not name or "更新时间" in raw_name:
         return None
-    if any(k.lower() in (raw_name + " " + name).lower() for k in EXCLUDE_KW):
-        return None
     gm = re.search(r'group-title="([^"]+)"', extinf)
     source_group = gm.group(1) if gm else ""
+    is_henan = any(k in name for k in HENAN_CHANNELS)
+    excluded = any(
+        k.lower() in (raw_name + " " + name).lower() for k in EXCLUDE_KW
+    )
+    # These are legitimate Henan broadcaster channels, not generic shopping
+    # or martial-arts filler channels.
+    if excluded and not (
+        is_henan and any(k in name for k in ("武术世界", "欢腾购物"))
+    ):
+        return None
     lm = re.search(r'tvg-logo="([^"]+)"', extinf)
     logo = lm.group(1) if lm else f"{LOGO}{urllib.parse.quote(name)}.png"
     def tag(group):
@@ -150,9 +181,11 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     if name in KEEP_SATELLITES:
         return tag("📡卫视频道")
 
-    province = next((p for p in PROVINCES if p in name), None)
-    if province and not any(x in name for x in ("卫视", "卫星", "国际")):
-        return tag("🏙️地方频道")
+    # Keep only Henan Satellite, City, and Liyuan channels.
+    if is_henan:
+        return tag("📡卫视频道")
+
+    # Other provincial/local stations are intentionally omitted.
     return None
 
 def fetch_text(url, retries=2):
@@ -161,7 +194,10 @@ def fetch_text(url, retries=2):
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=SOURCE_TIMEOUT) as response:
                 body = response.read().decode("utf-8-sig", errors="ignore")
-            if "#EXTM3U" in body or "#EXTINF" in body:
+            if (
+                "#EXTM3U" in body or "#EXTINF" in body
+                or re.search(r"(?m)^.+,https?://", body)
+            ):
                 return url, body
         except Exception:
             if attempt + 1 < retries:
@@ -187,6 +223,21 @@ def parse_m3u(body, seen, candidates, **kwargs):
             if formatted:
                 candidates.append((formatted, url))
                 seen.add(url)
+
+    # Also accept simple "channel-name,stream-url" lists such as the focused
+    # Henan source. Ignore #genre# headers and only classify actual URLs.
+    for line in lines:
+        if line.startswith("#") or "," not in line:
+            continue
+        raw_name, url = line.split(",", 1)
+        if not url.startswith(("http://", "https://")) or url in seen:
+            continue
+        formatted = classify(
+            f'#EXTINF:-1 group-title="河南频道",{raw_name.strip()}'
+        )
+        if formatted:
+            candidates.append((formatted, url))
+            seen.add(url)
 
 def read_first_hls_segment(url):
     req = urllib.request.Request(url, headers={**HEADERS, "Range": "bytes=0-1023"})
@@ -285,10 +336,7 @@ def main():
     for province, (_, _, name, entries) in local.items():
         output_groups[("🏙️地方频道", name)] = entries
 
-    group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "⚽足球频道": 3,
-        "🏀体育频道": 4, "🌏港澳台频道": 5, "🏙️地方频道": 6
-    }
+    group_order = GROUP_ORDER
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
     football_order = ["英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠", "中超", "世界杯", "欧洲杯"]
     hk_order = ["凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳亚卫视", "澳门莲花卫视", "翡翠台", "明珠台", "TVB星河台"]
