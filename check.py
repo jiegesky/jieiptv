@@ -340,7 +340,7 @@ def main():
             for latency, ext, url in central_entries:
                 sports_ext = re.sub(r'group-title="[^"]+"', 'group-title="🏅体育频道"', ext)
                 sports_entries.append((latency, sports_ext, url))
-            grouped.setdefault(("🏅体育频道", core_name), []).extend(sports_entries)
+            output_groups.setdefault(("🏅体育频道", core_name), []).extend(sports_entries)
 
     group_order = {
         "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳台频道": 3,
