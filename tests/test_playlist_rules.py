@@ -28,7 +28,7 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_henan_channels_join_satellite_group(self):
-        for name in ("河南都市", "河南民生", "河南新闻", "河南梨园"):
+        for name in ("河南都市", "河南民生", "河南新闻", "河南梨园", "欢腾购物", "武术世界"):
             with self.subTest(name=name):
                 result = check.classify(
                     f'#EXTINF:-1 group-title="河南频道",{name}'
