@@ -24,6 +24,8 @@ EXTRA = [
     RAW + "/fanmingming/live/main/tv/m3u/global.m3u",
     RAW + "/YueChan/Live/main/APTV.m3u",
     RAW + "/ssili126/tv/main/itvlist.m3u",
+    # Focused Henan channel list; individual URLs still pass the same HLS checks.
+    RAW + "/chaxy123/hntv/main/hn.txt",
     RAW + "/YanG-1989/m3u/main/Gather.m3u",
     RAW + "/suxuang/myIPTV/main/ipv4.m3u",
     "https://iptv-org.github.io/iptv/categories/sports.m3u",
@@ -82,7 +84,8 @@ HENAN_CHANNELS = [
     "河南卫视", "河南都市", "河南民生", "河南法治", "河南法制",
     "河南电视剧", "河南新闻", "河南公共", "河南乡村", "河南梨园",
     "河南武术世界", "河南文物宝库", "河南国际", "河南晴彩中原",
-    "河南少儿体育", "河南新农村", "河南欢腾购物", "河南航空港"
+    "河南少儿体育", "河南新农村", "河南欢腾购物", "河南航空港",
+    "移动戏曲"
 ]
 
 GROUP_ORDER = {
@@ -184,7 +187,10 @@ def fetch_text(url, retries=2):
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=SOURCE_TIMEOUT) as response:
                 body = response.read().decode("utf-8-sig", errors="ignore")
-            if "#EXTM3U" in body or "#EXTINF" in body:
+            if (
+                "#EXTM3U" in body or "#EXTINF" in body
+                or re.search(r"(?m)^.+,https?://", body)
+            ):
                 return url, body
         except Exception:
             if attempt + 1 < retries:
@@ -210,6 +216,21 @@ def parse_m3u(body, seen, candidates, **kwargs):
             if formatted:
                 candidates.append((formatted, url))
                 seen.add(url)
+
+    # Also accept simple "channel-name,stream-url" lists such as the focused
+    # Henan source. Ignore #genre# headers and only classify actual URLs.
+    for line in lines:
+        if line.startswith("#") or "," not in line:
+            continue
+        raw_name, url = line.split(",", 1)
+        if not url.startswith(("http://", "https://")) or url in seen:
+            continue
+        formatted = classify(
+            f'#EXTINF:-1 group-title="河南频道",{raw_name.strip()}'
+        )
+        if formatted:
+            candidates.append((formatted, url))
+            seen.add(url)
 
 def read_first_hls_segment(url):
     req = urllib.request.Request(url, headers={**HEADERS, "Range": "bytes=0-1023"})
