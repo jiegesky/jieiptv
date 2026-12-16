@@ -40,6 +40,15 @@ class PlaylistRulesTest(unittest.TestCase):
             '#EXTINF:-1 group-title="地方",郑州新闻综合'
         ))
 
+    def test_simple_henan_source_format_is_parsed(self):
+        seen, candidates = set(), []
+        check.parse_m3u(
+            "河南频道,#genre#\\n河南公共,http://example.test/live.m3u8",
+            seen, candidates
+        )
+        self.assertEqual(len(candidates), 1)
+        self.assertIn('group-title="📡卫视频道"', candidates[0][0])
+
     def test_channel_group_order(self):
         self.assertEqual(
             list(check.GROUP_ORDER),
