@@ -59,12 +59,13 @@ FOOTBALL_KW = [
     "Serie A", "Bundesliga", "Champions", "FIFA", "NOW Sports",
     "beIN", "Sky Sports", "TNT Sports", "DAZN"
 ]
+BASKETBALL_KW = ["篮球", "NBA", "CBA"]
 SPORTS_KW = [
-    "CCTV-5", "CCTV5", "体育", "篮球", "NBA", "CBA", "北京体育",
-    "天津体育", "纬来体育", "博斯", "ESPN", "FOX Sports", "咪咕"
+    "CCTV-5", "CCTV5", "体育", "北京体育", "天津体育",
+    "纬来体育", "博斯", "ESPN", "FOX Sports", "咪咕"
 ]
 KEEP_HKTW = [
-    "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳门莲花",
+    "凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "香港31台", "澳门卫视", "澳门莲花",
     "澳亚", "澳视", "翡翠", "明珠", "星河", "无线", "TVB", "J2", "星空",
     "卫视中文", "卫视电影", "卫视西片", "TVBS", "中天", "东森", "中视",
     "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "HOY", "有线",
@@ -141,8 +142,10 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
 
     if force_fb or any(k.lower() in name.lower() for k in FOOTBALL_KW):
         return tag("⚽足球频道")
+    if any(k.lower() in name.lower() for k in BASKETBALL_KW):
+        return tag("🏀篮球直播")
     if is_sports or "体育" in source_group or any(k.lower() in name.lower() for k in SPORTS_KW):
-        return tag("🏀体育频道")
+        return tag("🏅体育频道")
     if any(k.lower() in name.lower() for k in KEEP_HKTW):
         return tag("🌏港澳台频道")
     if "央视频道" in source_group or re.match(r"CCTV[- ]?\d", name, re.I):
@@ -150,8 +153,8 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     if name in KEEP_SATELLITES:
         return tag("📡卫视频道")
 
-    province = next((p for p in PROVINCES if p in name), None)
-    if province and not any(x in name for x in ("卫视", "卫星", "国际")):
+    # Only retain the three Henan services explicitly requested; drop other local stations.
+    if "河南" in name and any(x in name for x in ("都市", "梨园", "梨園")):
         return tag("🏙️地方频道")
     return None
 
@@ -286,12 +289,13 @@ def main():
         output_groups[("🏙️地方频道", name)] = entries
 
     group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "⚽足球频道": 3,
-        "🏀体育频道": 4, "🌏港澳台频道": 5, "🏙️地方频道": 6
+        "📺央视频道": 1, "📡卫视频道": 2, "🏅体育频道": 3,
+        "🏀篮球直播": 4, "⚽足球频道": 5, "🌏港澳台频道": 6,
+        "🏙️地方频道": 7
     }
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
     football_order = ["英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠", "中超", "世界杯", "欧洲杯"]
-    hk_order = ["凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "澳门卫视", "澳亚卫视", "澳门莲花卫视", "翡翠台", "明珠台", "TVB星河台"]
+    hk_order = ["凤凰卫视", "凤凰中文", "凤凰资讯", "香港卫视", "香港31台", "澳门卫视", "澳亚卫视", "澳门莲花卫视", "翡翠台", "明珠台", "TVB星河台"]
     def sort_key(key):
         group, name = key
         rank = group_order.get(group, 99)
