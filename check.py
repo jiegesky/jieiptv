@@ -153,9 +153,9 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     if name in KEEP_SATELLITES:
         return tag("📡卫视频道")
 
-    # Only retain the three Henan services explicitly requested; drop other local stations.
+    # Keep the requested Henan local services together with satellite channels.
     if "河南" in name and any(x in name for x in ("都市", "梨园", "梨園")):
-        return tag("🏙️地方频道")
+        return tag("📡卫视频道")
     return None
 
 def fetch_text(url, retries=2):
@@ -290,8 +290,7 @@ def main():
 
     group_order = {
         "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳台频道": 3,
-        "🏅体育频道": 4, "🏀篮球直播": 5, "⚽足球频道": 6,
-        "🏙️地方频道": 7
+        "🏅体育频道": 4, "🏀篮球直播": 5, "⚽足球频道": 6
     }
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
     football_order = ["英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠", "中超", "世界杯", "欧洲杯"]
@@ -308,9 +307,6 @@ def main():
             sub = next((i for i, word in enumerate(football_order) if word in name), 99)
         elif group == "🌏港澳台频道":
             sub = next((i for i, word in enumerate(hk_order) if word in name), 99)
-        elif group == "🏙️地方频道":
-            province = next((p for p in PROVINCES if p in name), "其他")
-            sub = 0 if province == "河南" else PROVINCES.index(province) + 1 if province in PROVINCES else 999
         else:
             sub = 0
         return rank, sub, name
