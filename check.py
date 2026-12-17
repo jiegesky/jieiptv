@@ -57,7 +57,7 @@ KEEP_SATELLITES = [
 NEWS_KW = ["无线新闻", "TVBS新闻", "TVBS News", "凤凰资讯", "东森新闻", "中天新闻", "寰宇新闻", "有线新闻", "Bloomberg", "Al Jazeera", "DW News", "NHK World", "CNA"]
 FOOTBALL_KW = [
     "足球", "英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠",
-    "中超", "世界杯", "欧洲杯", "劲爆体育",
+    "中超", "世界杯", "欧洲杯",
     "爱尔达", "Soccer", "Football", "Premier League", "LaLiga",
     "Serie A", "Bundesliga", "Champions", "FIFA", 
     "beIN", "Sky Sports", "TNT Sports", "DAZN"
@@ -171,6 +171,10 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     def tag(group):
         return f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{logo}" group-title="{group}",{name}'
 
+    if re.fullmatch(r"CCTV[- ]?5\\+?", name, re.I) or any(
+        token.lower() in name.lower() for token in ("广东体育", "五星体育", "纬来体育", "东森体育", "ELTA体育", "Now Sports", "劲爆体育")
+    ):
+        return tag("🏅 体育频道")
     if re.search(r"足球频道|篮球频道|足球赛事|篮球赛事|赛事直播", source_group):
         return tag("⚽ 赛事直播")
     if force_fb or any(k.lower() in name.lower() for k in FOOTBALL_KW):
