@@ -12,6 +12,13 @@ class PlaylistRulesTest(unittest.TestCase):
             (root / "JIEGEX-IPTV.m3u").read_text(encoding="utf-8"),
         )
 
+    def test_sports_alias_is_identical_to_vela_sports_source(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(
+            (root / "sports.m3u").read_bytes(),
+            (root / "VELA-SPORTS.m3u").read_bytes(),
+        )
+
     def test_cctv5_plus_normalization(self):
         self.assertEqual(check.clean_name("CCTV5+高清"), "CCTV-5+")
 
