@@ -50,6 +50,23 @@ class PlaylistRulesTest(unittest.TestCase):
         self.assertEqual(groups[("📺 央视频道", "CCTV-5")][0][2], original_5[2])
         self.assertEqual(groups[("📺 央视频道", "CCTV-5+")][0][2], original_5_plus[2])
 
+    def test_canonical_playlist_contains_both_cctv5_channels_in_both_groups(self):
+        root = Path(__file__).resolve().parents[1]
+        playlist = (root / "JIEGEX-IPTV.m3u").read_text(encoding="utf-8")
+        for channel in ("CCTV-5", "CCTV-5+"):
+            central = f'group-title="📺 央视频道",{channel}'
+            sports = f'group-title="🏅 体育频道",{channel}'
+            self.assertIn(central, playlist)
+            self.assertIn(sports, playlist)
+        self.assertLess(
+            playlist.index('group-title="📺 央视频道",CCTV-5'),
+            playlist.index('group-title="📺 央视频道",CCTV-5+')
+        )
+        self.assertLess(
+            playlist.index('group-title="📺 央视频道",CCTV-5+'),
+            playlist.index('group-title="📺 央视频道",CCTV-6')
+        )
+
     def test_guangdong_sports_is_not_football(self):
         self.assertIn('group-title="🏅 体育频道"', check.classify(
             '#EXTINF:-1 group-title="足球",广东体育'
