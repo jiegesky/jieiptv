@@ -104,6 +104,23 @@ new.ts
             data[offset] = 0x47
         self.assertTrue(check.is_media_payload(bytes(data), "https://example.com/live.ts"))
 
+    def test_rthk_31_and_32_aliases(self):
+        self.assertEqual(check.clean_name("RTHK 31"), "香港31台")
+        self.assertEqual(check.clean_name("RTHK 32"), "香港32台")
+        self.assertIn('group-title="🌏港澳频道"', check.classify(
+            '#EXTINF:-1 group-title="港台",香港32台'
+        ))
+
+    def test_news_channels_have_dedicated_group(self):
+        self.assertIn('group-title="📰新闻资讯"', check.classify(
+            '#EXTINF:-1 group-title="港台",无线新闻台'
+        ))
+
+    def test_hbo_premium_is_not_auto_imported(self):
+        self.assertIsNone(check.classify(
+            '#EXTINF:-1 group-title="电影",HBO Hits'
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
