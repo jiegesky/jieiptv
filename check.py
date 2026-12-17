@@ -13,7 +13,8 @@ from datetime import datetime, timezone, timedelta
 # the viewer's network, so only verified public streams are retained.
 
 RAW = "https://raw.githubusercontent.com"
-LOGO = "https://live.fanmingming.cn/tv/"
+LOGO = "https://velatv.jiegex.workers.dev/logos/"
+LOGO_EXT = ".svg"
 PRIMARY = [
     RAW + "/Guovin/iptv-api/gd/output/ipv4/result.m3u",
     RAW + "/Guovin/iptv-api/master/output/ipv4/result.m3u",
@@ -52,6 +53,7 @@ KEEP_SATELLITES = [
     "云南卫视", "西藏卫视", "陕西卫视", "甘肃卫视", "青海卫视",
     "宁夏卫视", "新疆卫视", "兵团卫视"
 ]
+NEWS_KW = ["新闻", "资讯", "财经", "News", "Bloomberg", "Al Jazeera", "DW News", "NHK World", "CNA"]
 FOOTBALL_KW = [
     "足球", "英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠",
     "中超", "世界杯", "欧洲杯", "劲爆体育",
@@ -69,7 +71,7 @@ KEEP_HKTW = [
     "澳亚", "澳视", "翡翠", "明珠", "星河", "无线", "TVB", "J2", "星空",
     "卫视中文", "卫视电影", "卫视西片", "TVBS", "中天", "东森", "中视",
     "华视", "非凡", "寰宇", "壹电视", "Now", "ViuTV", "HOY", "有线",
-    "千禧", "美亚", "天映", "华娱", "东风", "HBO", "Cinemax", "AXN",
+    "千禧", "美亚", "天映", "华娱", "东风", "Cinemax, "AXN",
     "Channel V", "V音乐", "音乐台", "MTV", "纬来电影", "纬来戏剧", "八大",
     "龙祥", "阳光卫视", "国家地理", "Discovery", "探索", "动物星球"
 ]
@@ -94,6 +96,9 @@ TRAD_MAP = str.maketrans(
 )
 HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 
+def logo_filename(name):
+    return "ch-" + "-".join(format(ord(char), "x") for char in name) + ".svg"
+
 def clean_name(raw):
     name = raw.strip().translate(TRAD_MAP)
     name = re.sub(r"CCTV-?5\+", "CCTV-5+", name, flags=re.I)
@@ -105,7 +110,7 @@ def clean_name(raw):
         "凤凰卫视中文": "凤凰中文", "凤凰中文台": "凤凰中文",
         "凤凰卫视资讯": "凤凰资讯", "凤凰资讯台": "凤凰资讯",
         "无线新闻": "无线新闻台", "TVB新闻": "无线新闻台",
-        "华娱": "华娱卫视", "东风": "东风卫视", "RTHK31": "香港31台", "RTHK 31": "香港31台", "RTHK32": "香港32台", "RTHK 32": "香港32台", "港台31": "香港31台", "港台32": "香港32台"
+        "华娱": "华娱卫视", "东风": "东风卫视", "RTHK31": "香港31台", "RTHK 31": "香港31台", "RTHK32": "香港32台", "RTHK 32": "香港32台", "港台31": "香港31台", "港台32": "香港32台", "RTHK31": "香港31台", "RTHK 31": "香港31台", "RTHK32": "香港32台", "RTHK 32": "香港32台", "港台31": "香港31台", "港台32": "香港32台"
     }
     if name in aliases:
         return aliases[name]
@@ -138,7 +143,7 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     gm = re.search(r'group-title="([^"]+)"', extinf)
     source_group = gm.group(1) if gm else ""
     lm = re.search(r'tvg-logo="([^"]+)"', extinf)
-    logo = lm.group(1) if lm else f"{LOGO}{urllib.parse.quote(name)}.png"
+    logo = f"{LOGO}{logo_filename(name)}"
     def tag(group):
         return f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{logo}" group-title="{group}",{name}'
 
@@ -150,6 +155,8 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
         return tag("🏀篮球直播")
     if is_sports or "体育" in source_group or any(k.lower() in name.lower() for k in SPORTS_KW):
         return tag("🏅体育频道")
+    if any(k.lower() in name.lower() for k in NEWS_KW):
+        return tag("📰新闻资讯")
     if any(k.lower() in name.lower() for k in KEEP_HKTW):
         return tag("🌏港澳频道")
     if "央视频道" in source_group or re.match(r"CCTV[- ]?\d", name, re.I):
@@ -343,8 +350,8 @@ def main():
             output_groups.setdefault(("🏅体育频道", core_name), []).extend(sports_entries)
 
     group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳频道": 3,
-        "🏅体育频道": 4, "🏀篮球直播": 5, "⚽足球频道": 6
+        "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳频道": 3, "📰新闻资讯": 4,
+        "🏅体育频道": 5, "🏀篮球直播": 6, "⚽足球频道": 7
     }
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
     football_order = ["英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠", "中超", "世界杯", "欧洲杯"]
