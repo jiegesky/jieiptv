@@ -167,31 +167,34 @@ def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
         return None
     gm = re.search(r'group-title="([^"]+)"', extinf)
     source_group = gm.group(1) if gm else ""
-    lm = re.search(r'tvg-logo="([^"]+)"', extinf)
     logo = f"{LOGO}{logo_filename(name)}"
     def tag(group):
         return f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{logo}" group-title="{group}",{name}'
 
+    if re.search(r"足球频道|篮球频道|足球赛事|篮球赛事|赛事直播", source_group):
+        return tag("⚽ 赛事直播")
     if force_fb or any(k.lower() in name.lower() for k in FOOTBALL_KW):
-        return tag("⚽足球频道")
-    if re.fullmatch(r"CCTV[- ]?(?:[1-9]|1[0-7])\+?", name, re.I):
-        return tag("📺央视频道")
+        return tag("⚽ 赛事直播")
     if any(k.lower() in name.lower() for k in BASKETBALL_KW):
-        return tag("🏀篮球直播")
-    if is_sports or "体育" in source_group or any(k.lower() in name.lower() for k in SPORTS_KW):
-        return tag("🏅体育频道")
-    if any(k.lower() in name.lower() for k in NEWS_KW):
-        return tag("📰新闻资讯")
+        return tag("⚽ 赛事直播")
+    if re.fullmatch(r"CCTV[- ]?5\\+?", name, re.I):
+        return tag("🏅 体育频道")
+    if is_sports or "体育" in source_group or any(k.lower() in name.lower() for k in SPORTS_KW) or any(
+        token.lower() in name.lower() for token in ("now sports", "elta", "东森体育", "纬来体育", "五星体育", "广东体育")
+    ):
+        return tag("🏅 体育频道")
     if any(k.lower() in name.lower() for k in KEEP_HKTW):
-        return tag("🌏港澳频道")
-    if "央视频道" in source_group or re.match(r"CCTV[- ]?\d", name, re.I):
-        return tag("📺央视频道")
+        return tag("🌏 港澳频道")
+    if any(k.lower() in name.lower() for k in NEWS_KW):
+        return tag("🌏 港澳频道")
+    if re.fullmatch(r"CCTV[- ]?(?:[1-4]|[6-9]|1[0-7])\\+?", name, re.I):
+        return tag("📺 央视频道")
+    if "央视频道" in source_group or re.match(r"CCTV[- ]?\\d", name, re.I):
+        return tag("📺 央视频道")
     if name in KEEP_SATELLITES:
-        return tag("📡卫视频道")
-
-    # Keep the requested Henan local services together with satellite channels.
+        return tag("📡 卫视频道")
     if "河南" in name and any(x in name for x in ("都市", "梨园", "梨園")):
-        return tag("📡卫视频道")
+        return tag("📡 卫视频道")
     return None
 
 def fetch_text(url, retries=2):
@@ -328,7 +331,7 @@ def main():
     for name, url in CUSTOM_FOOTBALL_STREAMS:
         if url not in seen:
             ensure_logo(name)
-            candidates.append((f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{LOGO}{logo_filename(name)}" group-title="⚽足球频道",{name}', url))
+            candidates.append((f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{LOGO}{logo_filename(name)}" group-title="⚽ 赛事直播",{name}', url))
             seen.add(url)
 
     print(f"已从 {len(urls)} 个地址并发读取源，收集 {len(candidates)} 条候选，开始测速。")
@@ -366,20 +369,9 @@ def main():
     for province, (_, _, name, entries) in local.items():
         output_groups[("🏙️地方频道", name)] = entries
 
-    # CCTV-1 through CCTV-17 plus CCTV-5+ are the core 18 channels.
-    # Keep any extra CCTV/CETV services after those core channels.
-    for core_name in ("CCTV-5", "CCTV-5+"):
-        central_entries = grouped.get(("📺央视频道", core_name), [])
-        if central_entries:
-            sports_entries = []
-            for latency, ext, url in central_entries:
-                sports_ext = re.sub(r'group-title="[^"]+"', 'group-title="🏅体育频道"', ext)
-                sports_entries.append((latency, sports_ext, url))
-            output_groups.setdefault(("🏅体育频道", core_name), []).extend(sports_entries)
-
     group_order = {
-        "📺央视频道": 1, "📡卫视频道": 2, "🌏港澳频道": 3, "📰新闻资讯": 4,
-        "🏅体育频道": 5, "🏀篮球直播": 6, "⚽足球频道": 7
+        "📺 央视频道": 1, "📡 卫视频道": 2, "🌏 港澳频道": 3,
+        "🏅 体育频道": 4, "⚽ 赛事直播": 5
     }
     satellite_order = {name: i for i, name in enumerate(KEEP_SATELLITES)}
     football_order = ["英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠", "中超", "世界杯", "欧洲杯"]
@@ -388,9 +380,9 @@ def main():
     def sort_key(key):
         group, name = key
         rank = group_order.get(group, 99)
-        if group == "📡卫视频道":
+        if group == "📡 卫视频道":
             sub = satellite_order.get(name, 999)
-        elif group == "📺央视频道":
+        elif group == "📺 央视频道":
             match = re.fullmatch(r"CCTV[- ]?(\d+)(\+?)", name, re.I)
             if match:
                 number = int(match.group(1))
@@ -398,11 +390,11 @@ def main():
                 sub = number * 10 + (5 if match.group(2) else 0) if is_core else 999
             else:
                 sub = 999
-        elif group == "🏅体育频道":
+        elif group == "🏅 体育频道":
             sub = next((i for i, word in enumerate(sports_order) if word in name), 999)
-        elif group == "⚽足球频道":
+        elif group == "⚽ 赛事直播":
             sub = next((i for i, word in enumerate(football_order) if word in name), 99)
-        elif group == "🌏港澳频道":
+        elif group == "🌏 港澳频道":
             sub = next((i for i, word in enumerate(hk_order) if word in name), 99)
         else:
             sub = 0
