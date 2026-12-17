@@ -1,9 +1,17 @@
 import unittest
+from pathlib import Path
 
 import check
 
 
 class PlaylistRulesTest(unittest.TestCase):
+    def test_legacy_playlist_is_identical_to_canonical_five_group_list(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(
+            (root / "live.m3u").read_text(encoding="utf-8"),
+            (root / "JIEGEX-IPTV.m3u").read_text(encoding="utf-8"),
+        )
+
     def test_cctv5_plus_normalization(self):
         self.assertEqual(check.clean_name("CCTV5+高清"), "CCTV-5+")
 
