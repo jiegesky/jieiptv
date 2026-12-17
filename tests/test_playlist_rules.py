@@ -50,12 +50,12 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_hong_kong_31_is_kept(self):
-        self.assertIn('group-title="🌏港澳台频道"', check.classify(
+        self.assertIn('group-title="🌏港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",香港31台'
         ))
 
     def test_hong_kong_taiwan_group(self):
-        self.assertIn('group-title="🌏港澳台频道"', check.classify(
+        self.assertIn('group-title="🌏港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",翡翠台'
         ))
 
