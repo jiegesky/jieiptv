@@ -373,6 +373,22 @@ def main():
     for province, (_, _, name, entries) in local.items():
         output_groups[("🏙️地方频道", name)] = entries
 
+    # Keep CCTV-5 / CCTV-5+ in Sports, and expose the same verified routes
+    # in the Central TV group for users who browse by channel number.
+    for channel_name in ("CCTV-5", "CCTV-5+"):
+        sports_entries = output_groups.get(("🏅 体育频道", channel_name), [])
+        if sports_entries:
+            central_entries = [
+                (latency, re.sub(
+                    r'group-title="[^"]+"',
+                    'group-title="📺 央视频道"',
+                    ext,
+                    count=1,
+                ), url)
+                for latency, ext, url in sports_entries
+            ]
+            output_groups.setdefault(("📺 央视频道", channel_name), central_entries)
+
     group_order = {
         "📺 央视频道": 1, "📡 卫视频道": 2, "🌏 港澳频道": 3,
         "🏅 体育频道": 4, "⚽ 赛事直播": 5
