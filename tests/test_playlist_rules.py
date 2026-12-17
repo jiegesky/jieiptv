@@ -18,10 +18,10 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_cctv5_and_cctv5_plus_are_in_cctv_group(self):
-        self.assertIn('group-title="📺 央视频道"', check.classify(
+        self.assertIn('group-title="🏅 体育频道"', check.classify(
             '#EXTINF:-1 group-title="体育",CCTV5'
         ))
-        self.assertIn('group-title="📺 央视频道"', check.classify(
+        self.assertIn('group-title="🏅 体育频道"', check.classify(
             '#EXTINF:-1 group-title="体育",CCTV-5+'
         ))
 
