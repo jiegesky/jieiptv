@@ -156,6 +156,23 @@ def local_station_rank(name):
             return ("综合频道", "综合", "新闻综合", "新闻", "一套", "公共").index(token)
     return 99
 
+def add_cctv5_central_entries(output_groups):
+    """Expose the sports feeds in Central TV without removing their Sports entries."""
+    for channel_name in ("CCTV-5", "CCTV-5+"):
+        sports_entries = output_groups.get(("🏅 体育频道", channel_name), [])
+        if sports_entries:
+            central_entries = [
+                (latency, re.sub(
+                    r'group-title="[^"]+"',
+                    'group-title="📺 央视频道"',
+                    ext,
+                    count=1,
+                ), url)
+                for latency, ext, url in sports_entries
+            ]
+            output_groups.setdefault(("📺 央视频道", channel_name), central_entries)
+
+
 def classify(extinf, is_primary=False, is_sports=False, force_fb=False):
     raw_name = extinf.split(",")[-1].strip()
     name = clean_name(raw_name)
@@ -373,21 +390,7 @@ def main():
     for province, (_, _, name, entries) in local.items():
         output_groups[("🏙️地方频道", name)] = entries
 
-    # Keep CCTV-5 / CCTV-5+ in Sports, and expose the same verified routes
-    # in the Central TV group for users who browse by channel number.
-    for channel_name in ("CCTV-5", "CCTV-5+"):
-        sports_entries = output_groups.get(("🏅 体育频道", channel_name), [])
-        if sports_entries:
-            central_entries = [
-                (latency, re.sub(
-                    r'group-title="[^"]+"',
-                    'group-title="📺 央视频道"',
-                    ext,
-                    count=1,
-                ), url)
-                for latency, ext, url in sports_entries
-            ]
-            output_groups.setdefault(("📺 央视频道", channel_name), central_entries)
+    add_cctv5_central_entries(output_groups)
 
     group_order = {
         "📺 央视频道": 1, "📡 卫视频道": 2, "🌏 港澳频道": 3,
