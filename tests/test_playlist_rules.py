@@ -5,6 +5,7 @@ import check
 
 
 class PlaylistRulesTest(unittest.TestCase):
+    # Static aliases are checked against their canonical source files.
     def test_legacy_playlist_is_identical_to_canonical_five_group_list(self):
         root = Path(__file__).resolve().parents[1]
         self.assertEqual(
