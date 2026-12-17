@@ -441,7 +441,11 @@ def main():
     # Keep the legacy subscription URL byte-for-byte aligned with the canonical five-group list.
     with open("live.m3u", "w", encoding="utf-8", newline="\n") as file:
         file.write(playlist_text)
-    print(f"完成：频道 {len(output_groups)} 个，播放地址 {kept} 条；同步输出 {OUTPUT} 与 live.m3u。")
+
+    # Publish a static compatibility alias for the curated VELA sports playlist.
+    # The source remains VELA-SPORTS.m3u; never rebuild or alter its channel content here.
+    shutil.copyfile("VELA-SPORTS.m3u", "sports.m3u")
+    print(f"完成：频道 {len(output_groups)} 个，播放地址 {kept} 条；同步输出 {OUTPUT}、live.m3u 与 sports.m3u。")
 
 if __name__ == "__main__":
     main()
