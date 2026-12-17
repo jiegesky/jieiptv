@@ -17,7 +17,7 @@ class PlaylistRulesTest(unittest.TestCase):
             '#EXTINF:-1 group-title="体育",英超赛事'
         ))
 
-    def test_cctv5_and_cctv5_plus_are_in_cctv_group(self):
+    def test_cctv5_and_cctv5_plus_are_in_sports_group(self):
         self.assertIn('group-title="🏅 体育频道"', check.classify(
             '#EXTINF:-1 group-title="体育",CCTV5'
         ))
@@ -50,12 +50,12 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_hong_kong_31_is_kept(self):
-        self.assertIn('group-title="🌏港澳频道"', check.classify(
+        self.assertIn('group-title="🌏 港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",香港31台'
         ))
 
     def test_hong_kong_taiwan_group(self):
-        self.assertIn('group-title="🌏港澳频道"', check.classify(
+        self.assertIn('group-title="🌏 港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",翡翠台'
         ))
 
@@ -107,13 +107,30 @@ new.ts
     def test_rthk_31_and_32_aliases(self):
         self.assertEqual(check.clean_name("RTHK 31"), "香港31台")
         self.assertEqual(check.clean_name("RTHK 32"), "香港32台")
-        self.assertIn('group-title="🌏港澳频道"', check.classify(
+        self.assertIn('group-title="🌏 港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",香港32台'
         ))
 
     def test_news_channels_are_in_hong_kong_group(self):
         self.assertIn('group-title="🌏 港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",无线新闻台'
+        ))
+
+    def test_regional_news_and_sports_channels_use_expected_groups(self):
+        self.assertIn('group-title="🌏 港澳频道"', check.classify(
+            '#EXTINF:-1 group-title="港台",东森新闻'
+        ))
+        self.assertIn('group-title="🌏 港澳频道"', check.classify(
+            '#EXTINF:-1 group-title="港台",纬来综合'
+        ))
+        self.assertIn('group-title="🏅 体育频道"', check.classify(
+            '#EXTINF:-1 group-title="体育",Now Sports'
+        ))
+        self.assertIn('group-title="🏅 体育频道"', check.classify(
+            '#EXTINF:-1 group-title="足球",广东体育'
+        ))
+        self.assertIn('group-title="⚽ 赛事直播"', check.classify(
+            '#EXTINF:-1 group-title="篮球",NBA赛事'
         ))
 
     def test_hbo_premium_is_not_auto_imported(self):
