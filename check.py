@@ -1,4 +1,5 @@
 import concurrent.futures
+import html
 import os
 import re
 import shutil
@@ -98,6 +99,30 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chr
 
 def logo_filename(name):
     return "ch-" + "-".join(format(ord(char), "x") for char in name) + ".svg"
+
+def ensure_logo(name):
+    os.makedirs("logos", exist_ok=True)
+    path = os.path.join("logos", logo_filename(name))
+    if os.path.exists(path):
+        return
+    label = html.escape(name[:16])
+    size = 35 if len(name) > 9 else 48
+    artwork = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">'
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        '<stop stop-color="#123b5c"/><stop offset="1" stop-color="#061426"/>'
+        '</linearGradient><radialGradient id="r"><stop stop-color="#2b86b8" stop-opacity=".32"/>'
+        '<stop offset="1" stop-color="#2b86b8" stop-opacity="0"/></radialGradient></defs>'
+        '<rect width="480" height="270" rx="24" fill="url(#g)"/>'
+        '<circle cx="240" cy="118" r="160" fill="url(#r)"/>'
+        '<path d="M35 222H445" stroke="#d7a638" stroke-opacity=".75" stroke-width="3"/>'
+        f'<text x="240" y="143" fill="#f4f8fc" font-family="Arial,sans-serif" font-size="{size}" '
+        f'font-weight="700" text-anchor="middle">{label}</text>'
+        '<text x="240" y="190" fill="#80b4d4" font-family="Arial,sans-serif" font-size="15" '
+        'letter-spacing="5" text-anchor="middle">JIEGEX · VELA TV</text></svg>'
+    )
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(artwork)
 
 def clean_name(raw):
     name = raw.strip().translate(TRAD_MAP)
@@ -199,6 +224,8 @@ def parse_m3u(body, seen, candidates, **kwargs):
                 continue
             formatted = classify(lines[i], **kwargs)
             if formatted:
+                station = clean_name(lines[i].split(",")[-1].strip())
+                ensure_logo(station)
                 candidates.append((formatted, url))
                 seen.add(url)
 
@@ -300,7 +327,8 @@ def main():
             parse_m3u(source_data[url], seen, candidates, force_fb=True)
     for name, url in CUSTOM_FOOTBALL_STREAMS:
         if url not in seen:
-            candidates.append((f'#EXTINF:-1 tvg-name="{name}" group-title="⚽足球频道",{name}', url))
+            ensure_logo(name)
+            candidates.append((f'#EXTINF:-1 tvg-name="{name}" tvg-logo="{LOGO}{logo_filename(name)}" group-title="⚽足球频道",{name}', url))
             seen.add(url)
 
     print(f"已从 {len(urls)} 个地址并发读取源，收集 {len(candidates)} 条候选，开始测速。")
