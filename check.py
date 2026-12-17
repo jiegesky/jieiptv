@@ -59,7 +59,7 @@ FOOTBALL_KW = [
     "足球", "英超", "西甲", "意甲", "德甲", "法甲", "欧冠", "亚冠",
     "中超", "世界杯", "欧洲杯", "劲爆体育",
     "爱尔达", "Soccer", "Football", "Premier League", "LaLiga",
-    "Serie A", "Bundesliga", "Champions", "FIFA", "NOW Sports",
+    "Serie A", "Bundesliga", "Champions", "FIFA", 
     "beIN", "Sky Sports", "TNT Sports", "DAZN"
 ]
 BASKETBALL_KW = ["篮球", "NBA", "CBA"]
