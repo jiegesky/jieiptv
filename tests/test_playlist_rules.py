@@ -18,6 +18,7 @@ class PlaylistRulesTest(unittest.TestCase):
             (root / "sports.m3u").read_bytes(),
             (root / "VELA-SPORTS.m3u").read_bytes(),
         )
+        self.assertTrue((root / "sports.m3u").read_bytes().startswith(b"#EXTM3U"))
 
     def test_cctv5_plus_normalization(self):
         self.assertEqual(check.clean_name("CCTV5+高清"), "CCTV-5+")
