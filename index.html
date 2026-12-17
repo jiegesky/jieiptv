@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>JIEGEX IPTV</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071426;--panel:#10243d;--line:#244568;--text:#e8f1ff;--muted:#9bb0ca;--blue:#2388ed}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#173b62 0,var(--bg) 62%);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
+    main{width:min(100%,620px);padding:36px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(18,43,70,.96),rgba(8,24,43,.96));box-shadow:0 24px 70px #0006}
+    .mark{color:#66b4ff;font-size:13px;font-weight:700;letter-spacing:.18em}h1{margin:10px 0 6px;font-size:clamp(30px,7vw,44px);letter-spacing:.04em}p{color:var(--muted);margin:0 0 24px}
+    .label{font-size:13px;color:#b8cbe1;margin-bottom:8px}.url{padding:14px;border:1px solid var(--line);border-radius:12px;background:#061426;color:#cfe5ff;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace}
+    button{width:100%;margin-top:14px;padding:14px 18px;border:0;border-radius:12px;background:var(--blue);color:white;font-size:15px;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.1)}button:focus-visible{outline:3px solid #f4c95d;outline-offset:3px}
+    .note{margin-top:22px;font-size:13px;color:var(--muted)}a{color:#8fc8ff}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">JIEGEX · LIVE TV</div>
+    <h1>JIEGEX IPTV</h1>
+    <p>简洁、稳定，面向电视与电视盒子的公开直播源订阅。</p>
+    <div class="label">高速订阅地址</div>
+    <div class="url" id="playlist">https://velatv.jiegex.workers.dev/JIEGEX-IPTV.m3u</div>
+    <button id="copy" type="button">一键复制订阅地址</button>
+    <div class="note">复制后粘贴到支持 M3U 的电视或播放器中即可导入。<br><a href="https://velatv.jiegex.workers.dev/JIEGEX-IPTV.m3u">直接打开播放列表</a></div>
+  </main>
+  <script>
+    const button = document.getElementById('copy');
+    const value = document.getElementById('playlist').textContent.trim();
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = '已复制';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand('copy');
+        field.remove();
+        button.textContent = ok ? '已复制' : '请手动复制上方地址';
+      }
+    });
+  </script>
+</body>
+</html>
