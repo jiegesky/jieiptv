@@ -33,6 +33,32 @@ class PlaylistRulesTest(unittest.TestCase):
             '#EXTINF:-1 group-title="体育",CCTV-5+'
         ))
 
+    def test_cctv5_channels_are_duplicated_into_central_without_removing_sports(self):
+        original_5 = (10, '#EXTINF:-1 tvg-name="CCTV-5" group-title="🏅 体育频道",CCTV-5', "https://example.com/cctv5.m3u8")
+        original_5_plus = (20, '#EXTINF:-1 tvg-name="CCTV-5+" group-title="🏅 体育频道",CCTV-5+', "https://example.com/cctv5plus.m3u8")
+        groups = {
+            ("🏅 体育频道", "CCTV-5"): [original_5],
+            ("🏅 体育频道", "CCTV-5+"): [original_5_plus],
+        }
+
+        for channel_name in ("CCTV-5", "CCTV-5+"):
+            sports_entries = groups.get(("🏅 体育频道", channel_name), [])
+            central_entries = [
+                (latency, check.re.sub(
+                    r'group-title="[^"]+"',
+                    'group-title="📺 央视频道"',
+                    ext,
+                    count=1,
+                ), url)
+                for latency, ext, url in sports_entries
+            ]
+            groups.setdefault(("📺 央视频道", channel_name), central_entries)
+
+        self.assertEqual(groups[("🏅 体育频道", "CCTV-5")], [original_5])
+        self.assertEqual(groups[("🏅 体育频道", "CCTV-5+")], [original_5_plus])
+        self.assertIn('group-title="📺 央视频道"', groups[("📺 央视频道", "CCTV-5")][0][1])
+        self.assertIn('group-title="📺 央视频道"', groups[("📺 央视频道", "CCTV-5+")][0][1])
+
     def test_guangdong_sports_is_not_football(self):
         self.assertIn('group-title="🏅 体育频道"', check.classify(
             '#EXTINF:-1 group-title="足球",广东体育'
