@@ -41,23 +41,14 @@ class PlaylistRulesTest(unittest.TestCase):
             ("🏅 体育频道", "CCTV-5+"): [original_5_plus],
         }
 
-        for channel_name in ("CCTV-5", "CCTV-5+"):
-            sports_entries = groups.get(("🏅 体育频道", channel_name), [])
-            central_entries = [
-                (latency, check.re.sub(
-                    r'group-title="[^"]+"',
-                    'group-title="📺 央视频道"',
-                    ext,
-                    count=1,
-                ), url)
-                for latency, ext, url in sports_entries
-            ]
-            groups.setdefault(("📺 央视频道", channel_name), central_entries)
+        check.add_cctv5_central_entries(groups)
 
         self.assertEqual(groups[("🏅 体育频道", "CCTV-5")], [original_5])
         self.assertEqual(groups[("🏅 体育频道", "CCTV-5+")], [original_5_plus])
         self.assertIn('group-title="📺 央视频道"', groups[("📺 央视频道", "CCTV-5")][0][1])
         self.assertIn('group-title="📺 央视频道"', groups[("📺 央视频道", "CCTV-5+")][0][1])
+        self.assertEqual(groups[("📺 央视频道", "CCTV-5")][0][2], original_5[2])
+        self.assertEqual(groups[("📺 央视频道", "CCTV-5+")][0][2], original_5_plus[2])
 
     def test_guangdong_sports_is_not_football(self):
         self.assertIn('group-title="🏅 体育频道"', check.classify(
