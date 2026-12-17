@@ -8,25 +8,25 @@ class PlaylistRulesTest(unittest.TestCase):
         self.assertEqual(check.clean_name("CCTV5+高清"), "CCTV-5+")
 
     def test_satellite_classification(self):
-        self.assertIn('group-title="📡卫视频道"', check.classify(
+        self.assertIn('group-title="📡 卫视频道"', check.classify(
             '#EXTINF:-1 group-title="卫视",湖南卫视', is_primary=True
         ))
 
     def test_football_has_separate_group(self):
-        self.assertIn('group-title="⚽足球频道"', check.classify(
+        self.assertIn('group-title="⚽ 赛事直播"', check.classify(
             '#EXTINF:-1 group-title="体育",英超赛事'
         ))
 
     def test_cctv5_and_cctv5_plus_are_in_cctv_group(self):
-        self.assertIn('group-title="📺央视频道"', check.classify(
+        self.assertIn('group-title="📺 央视频道"', check.classify(
             '#EXTINF:-1 group-title="体育",CCTV5'
         ))
-        self.assertIn('group-title="📺央视频道"', check.classify(
+        self.assertIn('group-title="📺 央视频道"', check.classify(
             '#EXTINF:-1 group-title="体育",CCTV-5+'
         ))
 
     def test_guangdong_sports_is_not_football(self):
-        self.assertIn('group-title="🏅体育频道"', check.classify(
+        self.assertIn('group-title="🏅 体育频道"', check.classify(
             '#EXTINF:-1 group-title="足球",广东体育'
         ))
 
@@ -36,13 +36,13 @@ class PlaylistRulesTest(unittest.TestCase):
                 f'#EXTINF:-1 group-title="央视频道",{name}'
             ))
 
-    def test_basketball_has_own_group(self):
-        self.assertIn('group-title="🏀篮球直播"', check.classify(
+    def test_basketball_joins_events_group(self):
+        self.assertIn('group-title="⚽ 赛事直播"', check.classify(
             '#EXTINF:-1 group-title="体育",NBA赛事'
         ))
 
     def test_only_requested_henan_local_channels_are_kept(self):
-        self.assertIn('group-title="📡卫视频道"', check.classify(
+        self.assertIn('group-title="📡 卫视频道"', check.classify(
             '#EXTINF:-1 group-title="地方",河南梨园频道'
         ))
         self.assertIsNone(check.classify(
@@ -60,7 +60,7 @@ class PlaylistRulesTest(unittest.TestCase):
         ))
 
     def test_local_station_is_classified(self):
-        self.assertIn('group-title="📡卫视频道"', check.classify(
+        self.assertIn('group-title="📡 卫视频道"', check.classify(
             '#EXTINF:-1 group-title="地方",河南都市频道'
         ))
 
@@ -111,8 +111,8 @@ new.ts
             '#EXTINF:-1 group-title="港台",香港32台'
         ))
 
-    def test_news_channels_have_dedicated_group(self):
-        self.assertIn('group-title="📰新闻资讯"', check.classify(
+    def test_news_channels_are_in_hong_kong_group(self):
+        self.assertIn('group-title="🌏 港澳频道"', check.classify(
             '#EXTINF:-1 group-title="港台",无线新闻台'
         ))
 
