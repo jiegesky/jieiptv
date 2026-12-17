@@ -403,7 +403,7 @@ def main():
     sorted_keys = sorted(output_groups, key=sort_key)
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     epg = RAW + "/Guovin/iptv-api/refs/heads/master/output/epg/epg.gz"
-    lines = [f'#EXTM3U x-tvg-url="{epg}"']
+    lines = [f'#EXTM3U x-tvg-url="{epg}"', f"# JIEGEX-UPDATED: {now}"]
     kept = 0
     for key in sorted_keys:
         group, name = key
