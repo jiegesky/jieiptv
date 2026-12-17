@@ -416,9 +416,13 @@ def main():
             lines.extend((ext, url))
             kept += 1
 
+    playlist_text = "\n".join(lines) + "\n"
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as file:
-        file.write("\n".join(lines) + "\n")
-    print(f"完成：频道 {len(output_groups)} 个，播放地址 {kept} 条；输出 {OUTPUT}。")
+        file.write(playlist_text)
+    # Keep the legacy subscription URL byte-for-byte aligned with the canonical five-group list.
+    with open("live.m3u", "w", encoding="utf-8", newline="\n") as file:
+        file.write(playlist_text)
+    print(f"完成：频道 {len(output_groups)} 个，播放地址 {kept} 条；同步输出 {OUTPUT} 与 live.m3u。")
 
 if __name__ == "__main__":
     main()
