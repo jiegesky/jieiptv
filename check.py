@@ -438,9 +438,8 @@ def main():
     playlist_text = "\n".join(lines) + "\n"
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as file:
         file.write(playlist_text)
-    # Keep the legacy subscription URL byte-for-byte aligned with the canonical five-group list.
-    with open("live.m3u", "w", encoding="utf-8", newline="\n") as file:
-        file.write(playlist_text)
+    # Publish the legacy live alias as an exact byte-for-byte copy of the canonical playlist.
+    shutil.copyfile(OUTPUT, "live.m3u")
 
     # Publish a static compatibility alias for the curated VELA sports playlist.
     # The source remains VELA-SPORTS.m3u; never rebuild or alter its channel content here.
