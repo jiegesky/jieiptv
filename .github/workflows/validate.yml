@@ -26,6 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Worker runtime tests
+        run: node --test tests/*.test.mjs
       - name: Compile Python
         run: python -m py_compile check.py
       - name: Run unit tests
