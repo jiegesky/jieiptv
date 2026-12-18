@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'check.py'
+      - 'worker.js'
       - 'tests/**'
       - '.github/workflows/**'
   push:
