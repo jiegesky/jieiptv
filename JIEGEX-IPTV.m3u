@@ -1,21 +1,21 @@
 #EXTM3U x-tvg-url="https://raw.githubusercontent.com/Guovin/iptv-api/refs/heads/master/output/epg/epg.gz"
-# JIEGEX-UPDATED: 2026-12-19 13:39
+# JIEGEX-UPDATED: 2026-12-19 20:41
 #EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31.svg" group-title="📺 央视频道",CCTV-1
 http://198.204.228.26/live/cctv1hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31.svg" group-title="📺 央视频道",CCTV-1
-http://74.91.26.218:82/live/cctv1hd.m3u8
+http://204.12.221.218:8181/3m1080p/cctv1.m3u8
 #EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-32.svg" group-title="📺 央视频道",CCTV-2
-http://198.204.228.26/live/cctv2hd.m3u8
+http://107.150.60.122/live/cctv2hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-32.svg" group-title="📺 央视频道",CCTV-2
-http://204.12.221.218:8181/3m1080p/cctv2.m3u8
-#EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-33.svg" group-title="📺 央视频道",CCTV-3
-http://107.150.60.122/live/cctv3hd.m3u8
+http://192.151.150.154/live/cctv2hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-33.svg" group-title="📺 央视频道",CCTV-3
 http://74.91.26.218:82/live/cctv3hd.m3u8
+#EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-33.svg" group-title="📺 央视频道",CCTV-3
+http://107.150.60.122/live/cctv3hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-4" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-34.svg" group-title="📺 央视频道",CCTV-4
 http://173.208.212.130:8181/1080p/cctv4.m3u8
 #EXTINF:-1 tvg-name="CCTV-4" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-34.svg" group-title="📺 央视频道",CCTV-4
-http://74.91.26.218:82/live/cctv4hd.m3u8
+http://107.150.60.122/live/cctv4hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-35.svg" group-title="📺 央视频道",CCTV-5
 http://107.150.60.122/live/cctv5hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-35.svg" group-title="📺 央视频道",CCTV-5
@@ -25,45 +25,45 @@ http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-35-2b.svg" group-title="📺 央视频道",CCTV-5+
 http://120.76.248.139/live/bfgd/4200000246.m3u8
 #EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-36.svg" group-title="📺 央视频道",CCTV-6
-http://69.30.245.50/live/cctv6.m3u8
+http://198.204.228.26/live/cctv6hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-36.svg" group-title="📺 央视频道",CCTV-6
 http://74.91.26.218:82/live/cctv6hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-37.svg" group-title="📺 央视频道",CCTV-7
-http://69.30.245.50/live/cctv7.m3u8
+http://74.91.26.218:82/live/cctv7hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-37.svg" group-title="📺 央视频道",CCTV-7
-http://107.150.60.122/live/cctv7hd.m3u8
+http://69.30.245.50/live/cctv7.m3u8
 #EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-38.svg" group-title="📺 央视频道",CCTV-8
 http://74.91.26.218:82/live/cctv8hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-38.svg" group-title="📺 央视频道",CCTV-8
 http://69.30.245.50/live/cctv8.m3u8
 #EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-39.svg" group-title="📺 央视频道",CCTV-9
-http://107.150.60.122/live/cctv9hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-39.svg" group-title="📺 央视频道",CCTV-9
 http://74.91.26.218:82/live/cctv9hd.m3u8
+#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-39.svg" group-title="📺 央视频道",CCTV-9
+http://107.150.60.122/live/cctv9hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-30.svg" group-title="📺 央视频道",CCTV-10
-http://69.30.245.50/live/cctv10.m3u8
+http://74.91.26.218:82/live/cctv10hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-30.svg" group-title="📺 央视频道",CCTV-10
 http://204.12.221.218:8181/3m1080p/cctv10.m3u8
 #EXTINF:-1 tvg-name="CCTV-11" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-31.svg" group-title="📺 央视频道",CCTV-11
 http://198.204.228.26/live/cctv11hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-11" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-31.svg" group-title="📺 央视频道",CCTV-11
-http://204.12.221.218:8181/3m1080p/cctv11.m3u8
-#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-32.svg" group-title="📺 央视频道",CCTV-12
-http://74.91.26.218:82/live/cctv12hd.m3u8
+http://74.91.26.218:82/live/cctv11hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-32.svg" group-title="📺 央视频道",CCTV-12
 http://107.150.60.122/live/cctv12hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-33.svg" group-title="📺 央视频道",CCTV-13
-http://74.91.26.218:82/live/cctv13hd.m3u8
+#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-32.svg" group-title="📺 央视频道",CCTV-12
+http://74.91.26.218:82/live/cctv12hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-33.svg" group-title="📺 央视频道",CCTV-13
 http://38.75.136.137:98/gslb/dsdqbv/cctv13hd.m3u8?auth=test20251009
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-33.svg" group-title="📺 央视频道",CCTV-13
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd
 #EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-34.svg" group-title="📺 央视频道",CCTV-14
-http://74.91.26.218:82/live/cctv14hd.m3u8
+http://204.12.221.218:8181/3m1080p/cctv14.m3u8
 #EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-34.svg" group-title="📺 央视频道",CCTV-14
 http://198.204.228.26/live/cctv14hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-35.svg" group-title="📺 央视频道",CCTV-15
 http://74.91.26.218:82/live/cctv15hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-35.svg" group-title="📺 央视频道",CCTV-15
-http://204.12.221.218:8181/3m1080p/cctv15.m3u8
+http://198.204.228.26/live/cctv15hd.m3u8
 #EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-36.svg" group-title="📺 央视频道",CCTV-16
 http://38.75.136.137:98/gslb/dsdqbv/cctv16hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-31-36.svg" group-title="📺 央视频道",CCTV-16
@@ -89,7 +89,7 @@ http://74.91.26.218:82/live/hnwshd.m3u8
 #EXTINF:-1 tvg-name="湖南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6e56-5357-536b-89c6.svg" group-title="📡 卫视频道",湖南卫视
 http://107.150.60.122/live/hnwshd.m3u8
 #EXTINF:-1 tvg-name="浙江卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6d59-6c5f-536b-89c6.svg" group-title="📡 卫视频道",浙江卫视
-http://107.150.60.122/live/zjwshd.m3u8
+http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="浙江卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6d59-6c5f-536b-89c6.svg" group-title="📡 卫视频道",浙江卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd
 #EXTINF:-1 tvg-name="江苏卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6c5f-82cf-536b-89c6.svg" group-title="📡 卫视频道",江苏卫视
@@ -99,19 +99,19 @@ http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="河南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6cb3-5357-536b-89c6.svg" group-title="📡 卫视频道",河南卫视
 http://107.150.60.122/live/hawshd.m3u8
 #EXTINF:-1 tvg-name="河南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6cb3-5357-536b-89c6.svg" group-title="📡 卫视频道",河南卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hawshd
+http://38.75.136.137:98/gslb/dsdqpub/hawshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="东方卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4e1c-65b9-536b-89c6.svg" group-title="📡 卫视频道",东方卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dfwshd
+http://107.150.60.122/live/dfwshd.m3u8
 #EXTINF:-1 tvg-name="东方卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4e1c-65b9-536b-89c6.svg" group-title="📡 卫视频道",东方卫视
 http://38.75.136.137:98/gslb/dsdqbv/dfwshd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="广东卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5e7f-4e1c-536b-89c6.svg" group-title="📡 卫视频道",广东卫视
 http://107.150.60.122/live/gdwshd.m3u8
 #EXTINF:-1 tvg-name="广东卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5e7f-4e1c-536b-89c6.svg" group-title="📡 卫视频道",广东卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd
-#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6df1-5733-536b-89c6.svg" group-title="📡 卫视频道",深圳卫视
-http://107.150.60.122/live/szwshd.m3u8
+http://38.75.136.137:98/gslb/dsdqpub/gdwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6df1-5733-536b-89c6.svg" group-title="📡 卫视频道",深圳卫视
 http://38.75.136.137:98/gslb/dsdqpub/szwshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="深圳卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6df1-5733-536b-89c6.svg" group-title="📡 卫视频道",深圳卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd
 #EXTINF:-1 tvg-name="山东卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5c71-4e1c-536b-89c6.svg" group-title="📡 卫视频道",山东卫视
 http://198.204.228.26/live/sdwshd.m3u8
 #EXTINF:-1 tvg-name="山东卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5c71-4e1c-536b-89c6.svg" group-title="📡 卫视频道",山东卫视
@@ -119,19 +119,19 @@ http://107.150.60.122/live/sdwshd.m3u8
 #EXTINF:-1 tvg-name="安徽卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5b89-5fbd-536b-89c6.svg" group-title="📡 卫视频道",安徽卫视
 http://107.150.60.122/live/ahwshd.m3u8
 #EXTINF:-1 tvg-name="安徽卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5b89-5fbd-536b-89c6.svg" group-title="📡 卫视频道",安徽卫视
-http://198.204.228.26/live/ahwshd.m3u8
+http://204.12.221.218:8181/3m1080p/ahws.m3u8
 #EXTINF:-1 tvg-name="湖北卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6e56-5317-536b-89c6.svg" group-title="📡 卫视频道",湖北卫视
 http://107.150.60.122/live/hbwshd.m3u8
 #EXTINF:-1 tvg-name="湖北卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6e56-5317-536b-89c6.svg" group-title="📡 卫视频道",湖北卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd
 #EXTINF:-1 tvg-name="四川卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-56db-5ddd-536b-89c6.svg" group-title="📡 卫视频道",四川卫视
-https://live.264788.xyz/channel/sichuanweishi4k?streamid=21be5901ee81559c827dc84e46f26452&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+https://live.264788.xyz/channel/sichuanweishi4k?streamid=401bf692a1a8b91298f26077d53316d6&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="四川卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-56db-5ddd-536b-89c6.svg" group-title="📡 卫视频道",四川卫视
 http://107.150.60.122/live/scwshd.m3u8
 #EXTINF:-1 tvg-name="天津卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5929-6d25-536b-89c6.svg" group-title="📡 卫视频道",天津卫视
 http://107.150.60.122/live/tjwshd.m3u8
 #EXTINF:-1 tvg-name="天津卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5929-6d25-536b-89c6.svg" group-title="📡 卫视频道",天津卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd
+http://38.75.136.137:98/gslb/dsdqpub/tjwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="河北卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6cb3-5317-536b-89c6.svg" group-title="📡 卫视频道",河北卫视
 http://38.75.136.137:98/gslb/dsdqpub/hewshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="河北卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6cb3-5317-536b-89c6.svg" group-title="📡 卫视频道",河北卫视
@@ -141,27 +141,27 @@ https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3
 #EXTINF:-1 tvg-name="山西卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5c71-897f-536b-89c6.svg" group-title="📡 卫视频道",山西卫视
 http://107.150.60.122/live/sxwshd.m3u8
 #EXTINF:-1 tvg-name="内蒙古卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5185-8499-53e4-536b-89c6.svg" group-title="📡 卫视频道",内蒙古卫视
-https://live.264788.xyz/channel/neimengguweishi?streamid=81a015dbecf3031d7d847b7a9b059f67&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+https://live.264788.xyz/channel/neimengguweishi?streamid=3e7340acf8869ac1c7dad1bb836dcd35&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="内蒙古卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5185-8499-53e4-536b-89c6.svg" group-title="📡 卫视频道",内蒙古卫视
 http://107.150.60.122/live/nmgws.m3u8
 #EXTINF:-1 tvg-name="辽宁卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-8fbd-5b81-536b-89c6.svg" group-title="📡 卫视频道",辽宁卫视
-http://107.150.60.122/live/lnwshd.m3u8
+http://204.12.221.218:8181/3m1080p/lnws.m3u8
 #EXTINF:-1 tvg-name="辽宁卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-8fbd-5b81-536b-89c6.svg" group-title="📡 卫视频道",辽宁卫视
 http://198.204.228.26/live/lnwshd.m3u8
 #EXTINF:-1 tvg-name="吉林卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5409-6797-536b-89c6.svg" group-title="📡 卫视频道",吉林卫视
 http://107.150.60.122/live/jlwshd.m3u8
 #EXTINF:-1 tvg-name="吉林卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5409-6797-536b-89c6.svg" group-title="📡 卫视频道",吉林卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jlwshd
+http://38.75.136.137:98/gslb/dsdqpub/jlwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="黑龙江卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-9ed1-9f99-6c5f-536b-89c6.svg" group-title="📡 卫视频道",黑龙江卫视
 http://107.150.60.122/live/hljwshd.m3u8
 #EXTINF:-1 tvg-name="黑龙江卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-9ed1-9f99-6c5f-536b-89c6.svg" group-title="📡 卫视频道",黑龙江卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd
+http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="东南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4e1c-5357-536b-89c6.svg" group-title="📡 卫视频道",东南卫视
 http://107.150.60.122/live/dnwshd.m3u8
 #EXTINF:-1 tvg-name="东南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4e1c-5357-536b-89c6.svg" group-title="📡 卫视频道",东南卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
+http://38.75.136.137:98/gslb/dsdqpub/dnwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="江西卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6c5f-897f-536b-89c6.svg" group-title="📡 卫视频道",江西卫视
-https://live.264788.xyz/channel/jiangxiweishi?streamid=555198f31caa33506ac6abb70d788959&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+http://38.75.136.137:98/gslb/dsdqpub/jxwshd.m3u8?auth=testpub
 #EXTINF:-1 tvg-name="江西卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-6c5f-897f-536b-89c6.svg" group-title="📡 卫视频道",江西卫视
 http://107.150.60.122/live/jxwshd.m3u8
 #EXTINF:-1 tvg-name="广西卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5e7f-897f-536b-89c6.svg" group-title="📡 卫视频道",广西卫视
@@ -177,31 +177,31 @@ http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd
 #EXTINF:-1 tvg-name="贵州卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-8d35-5dde-536b-89c6.svg" group-title="📡 卫视频道",贵州卫视
 https://live.264788.xyz/channel/guizhouweishi?streamid=091bd59ea031989839c23459bb8cc9d4&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="贵州卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-8d35-5dde-536b-89c6.svg" group-title="📡 卫视频道",贵州卫视
-http://204.12.221.218:8181/3m1080p/gzws.m3u8
+http://107.150.60.122/live/gzwshd.m3u8
 #EXTINF:-1 tvg-name="云南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4e91-5357-536b-89c6.svg" group-title="📡 卫视频道",云南卫视
 http://192.151.150.154/live/ynwshd.m3u8
 #EXTINF:-1 tvg-name="云南卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4e91-5357-536b-89c6.svg" group-title="📡 卫视频道",云南卫视
-http://107.150.60.122/live/ynwshd.m3u8
-#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-897f-85cf-536b-89c6.svg" group-title="📡 卫视频道",西藏卫视
-http://107.150.60.122/live/xzws.m3u8
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd
 #EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-897f-85cf-536b-89c6.svg" group-title="📡 卫视频道",西藏卫视
 https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+#EXTINF:-1 tvg-name="西藏卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-897f-85cf-536b-89c6.svg" group-title="📡 卫视频道",西藏卫视
+http://107.150.60.122/live/xzws.m3u8
 #EXTINF:-1 tvg-name="陕西卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-9655-897f-536b-89c6.svg" group-title="📡 卫视频道",陕西卫视
 https://live.264788.xyz/channel/shaanxiweishi?streamid=9dc887dba8ecb4e4143baf4f2373800c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="陕西卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-9655-897f-536b-89c6.svg" group-title="📡 卫视频道",陕西卫视
-http://107.150.60.122/live/snwshd.m3u8
-#EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-7518-8083-536b-89c6.svg" group-title="📡 卫视频道",甘肃卫视
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
+http://192.151.150.154/live/snwshd.m3u8
 #EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-7518-8083-536b-89c6.svg" group-title="📡 卫视频道",甘肃卫视
 http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="甘肃卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-7518-8083-536b-89c6.svg" group-title="📡 卫视频道",甘肃卫视
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
 #EXTINF:-1 tvg-name="青海卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-9752-6d77-536b-89c6.svg" group-title="📡 卫视频道",青海卫视
 http://107.150.60.122/live/qhws.m3u8
 #EXTINF:-1 tvg-name="青海卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-9752-6d77-536b-89c6.svg" group-title="📡 卫视频道",青海卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws
 #EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5b81-590f-536b-89c6.svg" group-title="📡 卫视频道",宁夏卫视
-https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+https://live.264788.xyz/channel/ningxiaweishi?streamid=1b2952717a920173e66d4a348f9dcb5c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="宁夏卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5b81-590f-536b-89c6.svg" group-title="📡 卫视频道",宁夏卫视
-https://live.264788.xyz/channel/ningxiaweishi?streamid=e1236348f815c36a0429357e5b5c5f10&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
+https://live.264788.xyz/channel/ningxiaweishi?streamid=551474d02bee1c160e1692e22c45ddba&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="新疆卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-65b0-7586-536b-89c6.svg" group-title="📡 卫视频道",新疆卫视
 https://live.264788.xyz/channel/xinjiangweishi?streamid=4f481f56ae39ce5d24203471de9df635&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 #EXTINF:-1 tvg-name="新疆卫视" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-65b0-7586-536b-89c6.svg" group-title="📡 卫视频道",新疆卫视
@@ -227,13 +227,13 @@ http://php.jdshipin.com/TVOD/iptv.php?id=mzt2
 #EXTINF:-1 tvg-name="明珠台" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-660e-73e0-53f0.svg" group-title="🌏 港澳频道",明珠台
 http://r.jdshipin.com/jUx8K
 #EXTINF:-1 tvg-name="TVB Plus" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-54-56-42-20-50-6c-75-73.svg" group-title="🌏 港澳频道",TVB Plus
-http://r.jdshipin.com/ndGgS
-#EXTINF:-1 tvg-name="TVB Plus" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-54-56-42-20-50-6c-75-73.svg" group-title="🌏 港澳频道",TVB Plus
 http://r.jdshipin.com/Nr5jq
-#EXTINF:-1 tvg-name="TVB星河台" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-54-56-42-661f-6cb3-53f0.svg" group-title="🌏 港澳频道",TVB星河台
-https://live.metshop.top/huya/23734169
+#EXTINF:-1 tvg-name="TVB Plus" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-54-56-42-20-50-6c-75-73.svg" group-title="🌏 港澳频道",TVB Plus
+http://r.jdshipin.com/ndGgS
 #EXTINF:-1 tvg-name="TVB星河台" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-54-56-42-661f-6cb3-53f0.svg" group-title="🌏 港澳频道",TVB星河台
 http://r.jdshipin.com/Voac4
+#EXTINF:-1 tvg-name="TVB星河台" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-54-56-42-661f-6cb3-53f0.svg" group-title="🌏 港澳频道",TVB星河台
+https://live.metshop.top/huya/23734169
 #EXTINF:-1 tvg-name="无线新闻台" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-65e0-7ebf-65b0-95fb-53f0.svg" group-title="🌏 港澳频道",无线新闻台
 https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8
 #EXTINF:-1 tvg-name="无线新闻台" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-65e0-7ebf-65b0-95fb-53f0.svg" group-title="🌏 港澳频道",无线新闻台
@@ -295,13 +295,11 @@ http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-43-43-54-56-2d-35-2b.svg" group-title="🏅 体育频道",CCTV-5+
 http://120.76.248.139/live/bfgd/4200000246.m3u8
 #EXTINF:-1 tvg-name="广东体育" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5e7f-4e1c-4f53-80b2.svg" group-title="🏅 体育频道",广东体育
-http://38.75.136.137:98/gslb/dsdqpub/gdty.m3u8?auth=testpub
-#EXTINF:-1 tvg-name="广东体育" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5e7f-4e1c-4f53-80b2.svg" group-title="🏅 体育频道",广东体育
 http://r.jdshipin.com/LiYdg
 #EXTINF:-1 tvg-name="天津体育" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5929-6d25-4f53-80b2.svg" group-title="🏅 体育频道",天津体育
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv5
-#EXTINF:-1 tvg-name="天津体育" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5929-6d25-4f53-80b2.svg" group-title="🏅 体育频道",天津体育
 http://38.75.136.137:98/gslb/dsdqpub/tjtv5.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="天津体育" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-5929-6d25-4f53-80b2.svg" group-title="🏅 体育频道",天津体育
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv5
 #EXTINF:-1 tvg-name="ESPN" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-45-53-50-4e.svg" group-title="🏅 体育频道",ESPN
 http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8
 #EXTINF:-1 tvg-name="ESPN" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-45-53-50-4e.svg" group-title="🏅 体育频道",ESPN
@@ -312,8 +310,6 @@ http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8
 http://38.211.118.56:50002/play/a0fa/index.m3u8
 #EXTINF:-1 tvg-name="ESPN 4" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-45-53-50-4e-20-34.svg" group-title="🏅 体育频道",ESPN 4
 http://181.78.197.59:8000/play/a07n/index.m3u8
-#EXTINF:-1 tvg-name="ESPN 5 Latin America" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-45-53-50-4e-20-35-20-4c-61-74-69-6e-20-41-6d-65-72-69-63-61.svg" group-title="🏅 体育频道",ESPN 5 Latin America
-http://181.78.12.119:16123/play/ch19/index.m3u8
 #EXTINF:-1 tvg-name="ESPN 6 Latin America" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-45-53-50-4e-20-36-20-4c-61-74-69-6e-20-41-6d-65-72-69-63-61.svg" group-title="🏅 体育频道",ESPN 6 Latin America
 http://38.250.174.39:8199/play/a01a/index.m3u8
 #EXTINF:-1 tvg-name="ESPN Latin America Colombia" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-45-53-50-4e-20-4c-61-74-69-6e-20-41-6d-65-72-69-63-61-20-43-6f-6c-6f-6d-62-69-61.svg" group-title="🏅 体育频道",ESPN Latin America Colombia
@@ -428,8 +424,6 @@ https://cdn.pishow.tv/ott/live/1161/master.m3u8
 http://186.33.57.100:8000/play/a2o3/index.m3u8
 #EXTINF:-1 tvg-name="DT Play" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-44-54-20-50-6c-61-79.svg" group-title="🏅 体育频道",DT Play
 https://stmv1.deportetotal.com.bo/demo/demo/playlist.m3u8
-#EXTINF:-1 tvg-name="Diema Sport" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-44-69-65-6d-61-20-53-70-6f-72-74.svg" group-title="🏅 体育频道",Diema Sport
-https://cdn.bulgariatv.workers.dev/diemasport.m3u8
 #EXTINF:-1 tvg-name="Digi Sport 1" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-44-69-67-69-20-53-70-6f-72-74-20-31.svg" group-title="🏅 体育频道",Digi Sport 1
 http://92.83.151.161:8808/play/a041/index.m3u8
 #EXTINF:-1 tvg-name="Digi Sport 2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-44-69-67-69-20-53-70-6f-72-74-20-32.svg" group-title="🏅 体育频道",Digi Sport 2
@@ -504,8 +498,6 @@ http://186.33.57.100:8000/play/a2r5/index.m3u8
 http://186.33.57.100:8000/play/a2oo/index.m3u8
 #EXTINF:-1 tvg-name="FTF Sports" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-46-54-46-20-53-70-6f-72-74-73.svg" group-title="🏅 体育频道",FTF Sports
 https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
-#EXTINF:-1 tvg-name="FTV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-46-54-56.svg" group-title="🏅 体育频道",FTV
-https://master.tucableip.com/ftvhd/index.m3u8
 #EXTINF:-1 tvg-name="FUEL TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-46-55-45-4c-20-54-56.svg" group-title="🏅 体育频道",FUEL TV
 https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8
 #EXTINF:-1 tvg-name="FUEL TV AU" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-46-55-45-4c-20-54-56-20-41-55.svg" group-title="🏅 体育频道",FUEL TV AU
@@ -538,8 +530,6 @@ https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8
 #EXTINF:-1 tvg-name="HTSpor TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-48-54-53-70-6f-72-20-54-56.svg" group-title="🏅 体育频道",HTSpor TV
 https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web
-#EXTINF:-1 tvg-name="HTV Sports" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-48-54-56-20-53-70-6f-72-74-73.svg" group-title="🏅 体育频道",HTV Sports
-https://dethich.pw/htvthethao/index.m3u8
 #EXTINF:-1 tvg-name="Horse TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-48-6f-72-73-65-20-54-56.svg" group-title="🏅 体育频道",Horse TV
 https://a-cdn.klowdtv.com/live2/horsetv_720p/playlist.m3u8
 #EXTINF:-1 tvg-name="IRIB 3" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-49-52-49-42-20-33.svg" group-title="🏅 体育频道",IRIB 3
@@ -550,10 +540,12 @@ https://thm-it-roku.otteravision.com/thm/it/it.m3u8
 https://amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-name="Inter TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-49-6e-74-65-72-20-54-56.svg" group-title="🏅 体育频道",Inter TV
 https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8
+#EXTINF:-1 tvg-name="KSA Sports 1" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4b-53-41-20-53-70-6f-72-74-73-20-31.svg" group-title="🏅 体育频道",KSA Sports 1
+https://m3u8-byte.alwaysdata.net/live/9.m3u8
 #EXTINF:-1 tvg-name="KSA Sports 2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4b-53-41-20-53-70-6f-72-74-73-20-32.svg" group-title="🏅 体育频道",KSA Sports 2
 https://m3u8-byte.alwaysdata.net/live/10.m3u8
-#EXTINF:-1 tvg-name="KSA Sports 4" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4b-53-41-20-53-70-6f-72-74-73-20-34.svg" group-title="🏅 体育频道",KSA Sports 4
-https://m3u8-byte.alwaysdata.net/live/17.m3u8
+#EXTINF:-1 tvg-name="KSA Sports 3" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4b-53-41-20-53-70-6f-72-74-73-20-33.svg" group-title="🏅 体育频道",KSA Sports 3
+https://m3u8-byte.alwaysdata.net/live/16.m3u8
 #EXTINF:-1 tvg-name="KTV Sport" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4b-54-56-20-53-70-6f-72-74.svg" group-title="🏅 体育频道",KTV Sport
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-name="Kabaddi 24x7" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4b-61-62-61-64-64-69-20-32-34-78-37.svg" group-title="🏅 体育频道",Kabaddi 24x7
@@ -568,6 +560,8 @@ https://distribution.sportitalialive.it/origin/laziostyle_abr/playlist.m3u8
 https://cdn.rabta.stream/M-Sports/index.m3u8
 #EXTINF:-1 tvg-name="MEGOGO Sport" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-45-47-4f-47-4f-20-53-70-6f-72-74.svg" group-title="🏅 体育频道",MEGOGO Sport
 http://194.213.121.1:4321/udp/228.0.0.19:1234
+#EXTINF:-1 tvg-name="MGG TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-47-47-20-54-56.svg" group-title="🏅 体育频道",MGG TV
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mgg_tv/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-name="MMA-TV.com" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-4d-41-2d-54-56-2e-63-6f-6d.svg" group-title="🏅 体育频道",MMA-TV.com
 https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8
 #EXTINF:-1 tvg-name="MNB Sport" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-4e-42-20-53-70-6f-72-74.svg" group-title="🏅 体育频道",MNB Sport
@@ -582,8 +576,6 @@ https://srvx1.selftv.video/dmchannel/live/playlist.m3u8
 http://185.23.80.23:8080/MATCH_PREMIER/index.m3u8
 #EXTINF:-1 tvg-name="Milan TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-69-6c-61-6e-20-54-56.svg" group-title="🏅 体育频道",Milan TV
 http://team-tv.co:81/milan/index.m3u8
-#EXTINF:-1 tvg-name="Monster Jam" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-6f-6e-73-74-65-72-20-4a-61-6d.svg" group-title="🏅 体育频道",Monster Jam
-https://wurlspacemob.global.transmit.live/hls/6791101f0b2848c81efe74d7/v1/answermedia_monsterjam_1/vizio_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-name="Monterrico TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-6f-6e-74-65-72-72-69-63-6f-20-54-56.svg" group-title="🏅 体育频道",Monterrico TV
 https://h.jcp.live.opencaster.com/play_src/index.m3u8
 #EXTINF:-1 tvg-name="More Than Sports TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4d-6f-72-65-20-54-68-61-6e-20-53-70-6f-72-74-73-20-54-56.svg" group-title="🏅 体育频道",More Than Sports TV
@@ -602,8 +594,12 @@ https://d265y4sk8257lt.cloudfront.net/nh.m3u8
 https://a-cdn.klowdtv.com/live2/nautical_720p/playlist.m3u8
 #EXTINF:-1 tvg-name="ON Sports" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4f-4e-20-53-70-6f-72-74-73.svg" group-title="🏅 体育频道",ON Sports
 http://antm.dynu.net:14285/rtp/232.84.1.208:9222
+#EXTINF:-1 tvg-name="ON Sports+" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4f-4e-20-53-70-6f-72-74-73-2b.svg" group-title="🏅 体育频道",ON Sports+
+http://antm.dynu.net:14285/rtp/232.84.1.220:9294
 #EXTINF:-1 tvg-name="ORF Sport+" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4f-52-46-20-53-70-6f-72-74-2b.svg" group-title="🏅 体育频道",ORF Sport+
 https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8
+#EXTINF:-1 tvg-name="Oman Sports TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4f-6d-61-6e-20-53-70-6f-72-74-73-20-54-56.svg" group-title="🏅 体育频道",Oman Sports TV
+https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-name="One 2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4f-6e-65-20-32.svg" group-title="🏅 体育频道",One 2
 https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_2/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-name="Ovacion TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-4f-76-61-63-69-6f-6e-20-54-56.svg" group-title="🏅 体育频道",Ovacion TV
@@ -618,8 +614,8 @@ https://fighthls.persiana.live/hls/stream.m3u8
 https://distro-timesgroup.vgcdn.net/vglive-sk-843549/playlist.m3u8
 #EXTINF:-1 tvg-name="Pickleball TV" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-50-69-63-6b-6c-65-62-61-6c-6c-20-54-56.svg" group-title="🏅 体育频道",Pickleball TV
 https://amg27547-amg27547c1-amgplt0022.playout.now3.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-name="PokerGo" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-50-6f-6b-65-72-47-6f.svg" group-title="🏅 体育频道",PokerGo
-https://jmp2.uk/plu-5fc54366b04b2300072e31af.m3u8
+#EXTINF:-1 tvg-name="Pluto TV Handbold Highlights" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-50-6c-75-74-6f-20-54-56-20-48-61-6e-64-62-6f-6c-64-20-48-69-67-68-6c-69-67-68-74-73.svg" group-title="🏅 体育频道",Pluto TV Handbold Highlights
+https://jmp2.uk/plu-68dfa431cc3c6cd904053100.m3u8
 #EXTINF:-1 tvg-name="Premier Sports" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-50-72-65-6d-69-65-72-20-53-70-6f-72-74-73.svg" group-title="🏅 体育频道",Premier Sports
 https://amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c3-amgplt0351/playlist.m3u8
 #EXTINF:-1 tvg-name="Premier Sports 2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-50-72-65-6d-69-65-72-20-53-70-6f-72-74-73-20-32.svg" group-title="🏅 体育频道",Premier Sports 2
@@ -834,8 +830,6 @@ http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fr_hd/index.m3u8
 http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8
 #EXTINF:-1 tvg-name="beIN Sports 2" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-62-65-49-4e-20-53-70-6f-72-74-73-20-32.svg" group-title="⚽ 赛事直播",beIN Sports 2
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8
-#EXTINF:-1 tvg-name="beIN Sports 2 France" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-62-65-49-4e-20-53-70-6f-72-74-73-20-32-20-46-72-61-6e-63-65.svg" group-title="⚽ 赛事直播",beIN Sports 2 France
-https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422
 #EXTINF:-1 tvg-name="beIN Sports 2 Turk" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-62-65-49-4e-20-53-70-6f-72-74-73-20-32-20-54-75-72-6b.svg" group-title="⚽ 赛事直播",beIN Sports 2 Turk
 http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8
 #EXTINF:-1 tvg-name="beIN Sports 3" tvg-logo="https://velatv.jiegex.workers.dev/logos/ch-62-65-49-4e-20-53-70-6f-72-74-73-20-33.svg" group-title="⚽ 赛事直播",beIN Sports 3
